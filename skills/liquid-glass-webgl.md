@@ -4,6 +4,8 @@
 >
 > 本文件是**路由 + 判据**，不是组件源码，也不是本库已实现的效果。它回答：什么时候该去上游装这套东西、选哪个组件、哪些事绝对不能做。
 >
+> 逐组件细节（21 个组件的用途、禁区、安装命令、props 与默认值、依赖）见 `skills/liquid-glass-components.md`；本文件只讲机制、铁律和选型边界。
+>
 > 分工：具体动效时长/缓动仍看 `skills/motion-design-timing.md`；后台页面的密度与动效预算看 `skills/dense-admin-baseline.md`；视频里的 Aurora & Glass 是风格样片（`video.html#films`），不是组件。
 
 ---

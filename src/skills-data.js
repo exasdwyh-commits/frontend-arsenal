@@ -3215,7 +3215,15 @@ export const SKILLS = [
     "desc": "Liquid Glass UI 路由与硬约束：WebGL2 折射玻璃组件的动词选型、原样复制禁令、React 19/Tailwind v4 门槛、llms.txt 喂给 Agent 的方式。Liquid glass component router with copy-verbatim rule and evidence limits",
     "cat": "design",
     "zh": "液态玻璃组件路由",
-    "bytes": 5143
+    "bytes": 5240
+  },
+  {
+    "id": "liquid-glass-components",
+    "name": "Liquid Glass Components",
+    "desc": "Liquid Glass UI 21 个组件逐项索引：用途、禁区、shadcn 安装命令、关键 props 与默认值、依赖和原文链接。Upstream component metadata with props, defaults, dependencies and per-component docs",
+    "cat": "design",
+    "zh": "液态玻璃组件索引",
+    "bytes": 21266
   },
   {
     "id": "low-level-tweaks-api",
@@ -3272,6 +3280,30 @@ export const SKILLS = [
     "cat": "design",
     "zh": "动效时序判据",
     "bytes": 10654
+  },
+  {
+    "id": "motionsites-craft-rules",
+    "name": "MotionSites Craft Rules",
+    "desc": "落地页审美数值：构图/字体/颜色/表面/动效/文案的可执行取值与失败模式护栏，来自 MotionSites 的 craft.md（MIT）。Landing-page craft rules with concrete type, colour and motion values",
+    "cat": "design",
+    "zh": "落地页审美数值",
+    "bytes": 7497
+  },
+  {
+    "id": "motionsites-technique-index",
+    "name": "MotionSites Technique Index",
+    "desc": "58 个落地页技法配方的选型索引：文件分组、何时用、运行成本，以及与本库原子效果的机制对照（不复制源码）。Landing-page technique index with use cases and cost",
+    "cat": "design",
+    "zh": "落地页技法索引",
+    "bytes": 5344
+  },
+  {
+    "id": "motionsites-web-builder",
+    "name": "MotionSites Web Builder",
+    "desc": "MotionSites 整页落地页工作流：选一个真实设计 → 改成用户自己的 → 构建 → 看图修一轮，含授权分界与截图评审清单（MIT 规则，示例/媒体不复制）。Landing-page build workflow with look-and-fix loop",
+    "cat": "design",
+    "zh": "落地页构建工作流",
+    "bytes": 4315
   },
   {
     "id": "options-stack",

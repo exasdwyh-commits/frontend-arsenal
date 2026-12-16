@@ -3,7 +3,7 @@
   "protocol": "agent/README.md",
   "coverage": {
     "effects": 167,
-    "skills": 433,
+    "skills": 437,
     "videos": 81,
     "effectsWithScenes": 167,
     "recipes": 2,
@@ -421,7 +421,8 @@
     "skills/interactive-prototype.md": "69f1bdb5d1d43005e06b6e84abe2ec112bf205e28a2c88b304127affea6543ec",
     "skills/landing-page-design.md": "0c0ad9323121c0cc4f52b637f64a3a446016f065ae9ebf012dab210559f03d5f",
     "skills/lemo-opuscar.md": "9036c5fd58ac3c3acc30b9183ed3a415829755a59d66b259a2b13a9fde5dd7c4",
-    "skills/liquid-glass-webgl.md": "a4671cfc66c09178a7ba88423d992c2cb58a912d2c10fd0039043de24928c346",
+    "skills/liquid-glass-components.md": "6aa3d4cc0928a7d7f07963fa27efc33df4f6382d3f56635381b842ef7d0affe3",
+    "skills/liquid-glass-webgl.md": "b7ed1b5bc5131fa55cbb64e87677fcdc5116bd3f1c642a3814cf2173dfbcb5c9",
     "skills/low-level-tweaks-api.md": "9a36407fa0aa111ce51b4d4c984be0265868e887db87f845c6ffdde708ae73d2",
     "skills/make-a-deck.md": "84d37725d5026959a1cc774e175ddfae4c4df559b8ad05e085aeca2981b7cd24",
     "skills/make-a-doc.md": "822b7846038f6c2390bbb4817d716e33808d0b1c634a5140da7707c2cf56fc76",
@@ -429,6 +430,9 @@
     "skills/maps-geography.md": "6caceaeddd48fdd4cf6ff76168d82a0155fb083cad4b084e64324a230c089ca1",
     "skills/mobile-prototype.md": "1b9e43553980b289d69e494a13c63c7eafb380b690a5c5a70b9191a6782e1d6b",
     "skills/motion-design-timing.md": "f8fc2fee4327c48b690f1c9d2eaa8b6785417118123c9d10c719f7e5947b7675",
+    "skills/motionsites-craft-rules.md": "eb188455b604569f148638bf983cba7e9c9287646ecae076bf0dd6c420a8c298",
+    "skills/motionsites-technique-index.md": "b26fd4ae6e5ebb0c4b2f4071b131ab7aa66f94e2db668627a130f2a4fc16fcf7",
+    "skills/motionsites-web-builder.md": "6a26092b12cc53025dd247408d7e7a23061b7cc9cf36a0ad9b4520a32e07fb23",
     "skills/options-stack.md": "35876fb848948dcaaac27dc2bc99b5206c0fb9d05bb9ffb60421e9e819772350",
     "skills/overflow-agents.md": "6e89fdf9ef0dedf0a8110eaa883caf7155e31d4a2e60246bd36f5533a8f9620a",
     "skills/overflow-notion-cover-size.md": "a009c521d6b5daedbab6a53324ef48ad5f5f216fceac7f986c1cbf2af223b91d",
@@ -624,7 +628,7 @@
     "src/groups.js": "e9c9d42342165e3d34baa262ecf8fb4b59a826dad92db892cf7ec58ec5e31571",
     "src/registry.js": "1732fe02efa9db5b0de972f8308884ff5e6144382004f8e74524f6539bfa6aee",
     "src/scenes.js": "a983f3290d85d78ae4a69899aa20ba4465ba369471f364f7480fb510dfbaec85",
-    "src/skills-data.js": "8681016f89554ff0a53be57defbd2e8286589d7a0671157ff5d3d050d9920d7b",
+    "src/skills-data.js": "71eeec51434f084207c3ccff8dfbd3577b4862294c98117e00c44ceaf6164bcc",
     "src/video-data.js": "1b8adc601b8d157493af2904bec19c8b8a59b8f732e37753cf3b7b688cff7d0b"
   },
   "resources": [
@@ -18544,6 +18548,32 @@
       }
     },
     {
+      "id": "skill:liquid-glass-components",
+      "kind": "skill",
+      "title": "液态玻璃组件索引",
+      "description": "Liquid Glass UI 21 个组件逐项索引：用途、禁区、shadcn 安装命令、关键 props 与默认值、依赖和原文链接。Upstream component metadata with props, defaults, dependencies and per-component docs",
+      "category": "设计与美学",
+      "aliases": [
+        "Liquid Glass Components",
+        "liquid-glass-components"
+      ],
+      "source": "skills/liquid-glass-components.md",
+      "preview": "skills.html?skill=liquid-glass-components",
+      "implementation": "method-document",
+      "scenes": null,
+      "integration": {
+        "readBeforeUse": [
+          "skills/liquid-glass-components.md"
+        ],
+        "caveat": "方法文档不等于组件；先核对所需工具、依赖和外部服务。"
+      },
+      "verification": {
+        "runtime": "not-applicable",
+        "composition": "unknown",
+        "license": "review-source"
+      }
+    },
+    {
       "id": "skill:low-level-tweaks-api",
       "kind": "skill",
       "title": "Tweaks 面板直通 API",
@@ -18716,6 +18746,84 @@
       "integration": {
         "readBeforeUse": [
           "skills/motion-design-timing.md"
+        ],
+        "caveat": "方法文档不等于组件；先核对所需工具、依赖和外部服务。"
+      },
+      "verification": {
+        "runtime": "not-applicable",
+        "composition": "unknown",
+        "license": "review-source"
+      }
+    },
+    {
+      "id": "skill:motionsites-craft-rules",
+      "kind": "skill",
+      "title": "落地页审美数值",
+      "description": "落地页审美数值：构图/字体/颜色/表面/动效/文案的可执行取值与失败模式护栏，来自 MotionSites 的 craft.md（MIT）。Landing-page craft rules with concrete type, colour and motion values",
+      "category": "设计与美学",
+      "aliases": [
+        "MotionSites Craft Rules",
+        "motionsites-craft-rules"
+      ],
+      "source": "skills/motionsites-craft-rules.md",
+      "preview": "skills.html?skill=motionsites-craft-rules",
+      "implementation": "method-document",
+      "scenes": null,
+      "integration": {
+        "readBeforeUse": [
+          "skills/motionsites-craft-rules.md"
+        ],
+        "caveat": "方法文档不等于组件；先核对所需工具、依赖和外部服务。"
+      },
+      "verification": {
+        "runtime": "not-applicable",
+        "composition": "unknown",
+        "license": "review-source"
+      }
+    },
+    {
+      "id": "skill:motionsites-technique-index",
+      "kind": "skill",
+      "title": "落地页技法索引",
+      "description": "58 个落地页技法配方的选型索引：文件分组、何时用、运行成本，以及与本库原子效果的机制对照（不复制源码）。Landing-page technique index with use cases and cost",
+      "category": "设计与美学",
+      "aliases": [
+        "MotionSites Technique Index",
+        "motionsites-technique-index"
+      ],
+      "source": "skills/motionsites-technique-index.md",
+      "preview": "skills.html?skill=motionsites-technique-index",
+      "implementation": "method-document",
+      "scenes": null,
+      "integration": {
+        "readBeforeUse": [
+          "skills/motionsites-technique-index.md"
+        ],
+        "caveat": "方法文档不等于组件；先核对所需工具、依赖和外部服务。"
+      },
+      "verification": {
+        "runtime": "not-applicable",
+        "composition": "unknown",
+        "license": "review-source"
+      }
+    },
+    {
+      "id": "skill:motionsites-web-builder",
+      "kind": "skill",
+      "title": "落地页构建工作流",
+      "description": "MotionSites 整页落地页工作流：选一个真实设计 → 改成用户自己的 → 构建 → 看图修一轮，含授权分界与截图评审清单（MIT 规则，示例/媒体不复制）。Landing-page build workflow with look-and-fix loop",
+      "category": "设计与美学",
+      "aliases": [
+        "MotionSites Web Builder",
+        "motionsites-web-builder"
+      ],
+      "source": "skills/motionsites-web-builder.md",
+      "preview": "skills.html?skill=motionsites-web-builder",
+      "implementation": "method-document",
+      "scenes": null,
+      "integration": {
+        "readBeforeUse": [
+          "skills/motionsites-web-builder.md"
         ],
         "caveat": "方法文档不等于组件；先核对所需工具、依赖和外部服务。"
       },
