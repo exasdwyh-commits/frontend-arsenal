@@ -1,0 +1,168 @@
+{
+  "id": "recipe:admin-list",
+  "title": "后台库存列表页：整页模板（导航 + KPI + 表格 + 五种状态）",
+  "description": "整页后台模板，不是效果演示：左侧导航 + 吸顶标题栏 + 四个指标卡 + 筛选 + 数据表格 + 分页，含加载 / 空 / 错误 / 无权限 / 长文本 / 零值六类状态。令牌与密度取自 skills/dense-admin-baseline.md。",
+  "category": "后台整页",
+  "source": "agent/recipes/admin-list.json",
+  "preview": "recipes/admin-list/index.html",
+  "implementation": "runnable-example",
+  "layer": "template",
+  "scenes": {
+    "places": [
+      "表格",
+      "列表",
+      "数据面板"
+    ],
+    "goals": [
+      "加载状态",
+      "内容呈现",
+      "展示数据"
+    ],
+    "projects": [
+      "管理后台"
+    ]
+  },
+  "sceneEvidence": "agent/recipes/admin-list.json",
+  "slots": [
+    {
+      "id": "kpi",
+      "description": "顶部四个指标卡：数值从 0 滚到终值；减少动效时直接落终值。",
+      "effects": [
+        {
+          "id": "effect:count-up",
+          "controls": [
+            "textContent"
+          ],
+          "reducedMotion": "不滚动，直接渲染终值（见 app.js renderKpis 的 reduceMotion 分支）"
+        }
+      ]
+    },
+    {
+      "id": "loading",
+      "description": "表格骨架：表头底色 + 六行占位条，扫光只动 transform。",
+      "effects": [
+        {
+          "id": "effect:skeleton-shimmer",
+          "controls": [
+            "transform"
+          ],
+          "reducedMotion": "隐藏扫光层，骨架保持可见（状态本身不能消失）"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "description": "数据行入场：每行 30ms 递增，只动 opacity/transform，总时长不到 0.5s。",
+      "effects": [
+        {
+          "id": "effect:stagger-in",
+          "controls": [
+            "opacity",
+            "transform"
+          ],
+          "reducedMotion": "行立即可见，无位移"
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "name": "ready",
+      "url": "recipes/admin-list/index.html?state=ready",
+      "expect": "18 条演示数据分 3 页，第 1 页 8 行；指标有数"
+    },
+    {
+      "name": "loading",
+      "url": "recipes/admin-list/index.html?state=loading",
+      "expect": "骨架 6 行（含表头条），指标与计数显示破折号而不是 0"
+    },
+    {
+      "name": "empty",
+      "url": "recipes/admin-list/index.html?state=empty",
+      "expect": "说明文案 + 「清空筛选」动作，不显示空表格"
+    },
+    {
+      "name": "error",
+      "url": "recipes/admin-list/index.html?state=error",
+      "expect": "写明失败原因（请求超时 1200ms）+ 重试按钮"
+    },
+    {
+      "name": "denied",
+      "url": "recipes/admin-list/index.html?state=denied",
+      "expect": "说明缺哪个角色、找谁开通；指标与金额全部清空，避免信息泄露"
+    }
+  ],
+  "integration": {
+    "readBeforeUse": [
+      "recipes/admin-list/index.html",
+      "recipes/admin-list/style.css",
+      "recipes/admin-list/app.js",
+      "skills/dense-admin-baseline.md",
+      "src/effects/data.skeleton-shimmer.js",
+      "src/effects/entrance.stagger-in.js",
+      "src/effects/data.count-up.js"
+    ],
+    "caveat": "原生 HTML/CSS/JS，没有框架依赖，也没有引入本库的任何运行时：三个效果只借机制，CSS/JS 已在本页重写。搬到 Vue/React 时把 render() 换成模板循环、把 body[data-state] 换成状态变量即可。移动端不是汉堡菜单，而是把侧栏折成一行可横向滚动的导航。"
+  },
+  "verification": {
+    "runtime": "chrome-cdp-smoke-passed",
+    "composition": "schema-checked",
+    "mobile": "chrome-cdp-390px-smoke-passed",
+    "accessibility": "partial-static-only",
+    "license": "review-source",
+    "evidence": {
+      "environment": "Chrome，由 tools/visual-review.mjs 经 DevTools 协议驱动；Emulation.setDeviceMetricsOverride 精确视口；内置 http 静态服务（file:// 未测）",
+      "checks": [
+        "1440 / 820 / 390 三档视口 × 五种状态逐张截图人工查看",
+        "自动信号 0 硬伤：无横向溢出、无占位链接、无 console 错误、title/lang/viewport 齐全",
+        "390px 下表格砍到 4 列（勾选/商品/库存/状态）并改 table-layout: fixed，不横向滚动、不裁列",
+        "长商品名在 260px（390 下按可用宽度）处真的截断：display: block + min-width: 0，带 title 提示",
+        "KPI 与计数在 loading / error / denied 下显示破折号，不残留真实金额",
+        "零值显示 0（如「燕麦奶 1L」），缺字段显示破折号（如「封口机配件包」qty 为 null）"
+      ],
+      "limitations": [
+        "无障碍只做了静态审查（skip link、focus-visible、aria-live、aria-label、屏幕阅读器专用 caption、aria-pressed 状态切换），未做键盘全流程与读屏实测",
+        "未接真实接口，未验证并发请求、401/403 跳转、导出任务真实行为",
+        "只测 Chrome，未测 Safari / Firefox",
+        "未做性能测量（KPI 数字滚动与 8 行入场的实际开销未量化）"
+      ]
+    }
+  },
+  "parameters": {
+    "--brand": {
+      "type": "color",
+      "default": "#1E3A5F",
+      "recommended": "只换品牌四件套（--brand / --brand-hover / --brand-light / --brand-border）",
+      "purpose": "主色；文字与状态的色阶不要跟着换"
+    },
+    "--fs-body": {
+      "type": "length",
+      "default": "13px",
+      "recommended": "13px–14px",
+      "purpose": "后台正文；12px 以下只留给眉标/角标"
+    },
+    "--row-h": {
+      "type": "length",
+      "default": "48px",
+      "recommended": "44px–52px",
+      "purpose": "表格行高，直接决定信息密度"
+    },
+    "--side-w": {
+      "type": "length",
+      "default": "216px",
+      "recommended": "200px–240px",
+      "purpose": "侧栏宽度；≤820px 时置 0 并折成横向导航"
+    },
+    "--skeleton-duration": {
+      "type": "time",
+      "default": "1.6s",
+      "recommended": "1s–3s",
+      "purpose": "骨架扫光周期；减少动效时整体移除"
+    }
+  },
+  "dataContract": {
+    "example": "GOODS 数组，字段 { code, name, qty, cost, wh, batch, exp, status }；qty 为 0 表示零库存，为 null 表示没有该字段；exp 为 null 表示无有效期",
+    "integration": "把 app.js 顶部的 GOODS 换成接口返回，删掉 setTimeout 模拟与 body[data-state=\"loading\"] 的演示切换按钮；404/401/403 分别映射到 empty / error / denied 状态。",
+    "cleanup": "用递增的 requestId 丢弃过期响应（见 load()）；真实项目还要在卸载时中止 AbortController，并把 requestAnimationFrame 句柄清掉。"
+  }
+}

@@ -15,7 +15,7 @@
 
 本库面向编程 Agent 的资源选择与适配；人类页面负责浏览和审核。先阅读 [Agent 使用协议](agent/README.md)，再使用机器索引 `agent/catalog.json`。在仓库根目录执行 `npm run agent:check` 检查索引，`node scripts/agent-catalog.mjs list --query "按钮" --kind effect` 查询，`node scripts/agent-catalog.mjs show effect:magnetic-btn` 获取源码位置与使用边界。更新内容后运行 `npm run agent:build`。无需 npm 依赖；Agent 工具需要 Node.js 18+。
 
-协议涵盖需求追问、证据选型、组合约束和交付验证。当前索引覆盖已有动效、技能和视频样片；尚无经过验证的整页模板或自动组合运行时。
+协议涵盖需求追问、证据选型、组合约束和交付验证。当前索引覆盖 167 个动效、432 篇技能文档、81 支视频样片和 2 份组合配方，其中 `recipe:admin-list` 是唯一经过多视口截图验证的整页模板；其余条目的 `verification` 仍按各自标注证据等级使用，不等于已在本库环境验证。
 
 ## 综合搜索
 
@@ -32,7 +32,7 @@
 | 给编程 Agent / 脚本查资源 | `node scripts/agent-catalog.mjs list --query "按钮 悬停" --kind effect --limit 5` |
 | 按场景精确筛（页面位置 / 目标 / 目标项目） | `node scripts/agent-catalog.mjs list --place 按钮 --goal 交互反馈 --project 品牌官网` |
 | 取某个资源的源码位置与使用边界 | `node scripts/agent-catalog.mjs show effect:magnetic-btn` |
-| 找能拼在一起的组合配方 | `node scripts/agent-catalog.mjs list --kind recipe`，再 `show recipe:project-list` 看槽位与参数 |
+| 找能拼在一起的组合配方 | `node scripts/agent-catalog.mjs list --kind recipe`，再 `show recipe:admin-list`（整页模板，含五种状态与参数）或 `show recipe:project-list`（片段组合） |
 | 看上游参考 / 研读结论 | `ecosystem.html`（57 条参考，含授权与能否在浏览器跑）；创作素材用法见 `sources.html#supply` |
 | 想直接读某份技能原文 | `skills.html?skill=<id>`，或 `cat skills/<id>.md` |
 | 改过 `src/` 内容后索引过期 | `npm run agent:build` → `npm run agent:check`（失败返回非零退出码 + JSON 错误） |
@@ -42,13 +42,34 @@
 
 这是一个**可增长的 UI 效果图鉴**。目标不是做出漂亮的演示页，而是：**看到一个好机制 → 5 分钟内能扒进自己的项目**。
 
+## 按需求去哪找
+
+人在浏览器里看，Agent 用命令行查。两者指向同一份目录，不要凭页面名字猜。
+
+| 你的需求 | 人：打开 | Agent：执行（仓库根目录，Node.js 18+） |
+|---|---|---|
+| 找一个具体动效（磁吸按钮、GLSL 转场…） | [效果图鉴](effects.html) 或[首页全库搜索](index.html)（按 `/` 聚焦） | `node scripts/agent-catalog.mjs list --query "按钮 悬停" --kind effect` |
+| 按页面位置 / 目的 / 项目类型筛 | 首页筛选器（场景标签已覆盖全部 167 个效果） | `node scripts/agent-catalog.mjs list --place 按钮 --goal 交互反馈 --project 管理后台` |
+| 找「怎么做」的方法文档 | [技能库](skills.html)，432 篇，支持 `skills.html?skill=<id>` 深链 | `node scripts/agent-catalog.mjs list --kind skill --query "动效 时序"` |
+| 找视频风格样片 / 镜头配方 | [视频库 #films](video.html#films)（81 支）/ [#shots](video.html#shots)（124 配方） | `node scripts/agent-catalog.mjs list --kind video --query "手绘"` |
+| 找「做视频用什么工具」 | [视频库 #toolchain](video.html#toolchain)（7 项，按写视频 / 编排 / 素材 / 配音 / 字幕 / 导出分层） | `node scripts/agent-catalog.mjs show skill:video-toolchain-router` |
+| 找能直接落地的整页 | [库存列表页](recipes/admin-list/index.html)（1440 / 820 / 390 三档 × 5 种状态逐张看过） | `node scripts/agent-catalog.mjs show recipe:admin-list` |
+| 验证自己改完的页面有没有硬伤 | `npm run agent:review` → `tools/review/<时间戳>/REPORT.md` + 各视口 PNG | 同一命令；报告只挑结构性硬伤，审美仍须人看图 |
+| 查授权与来源 | [LICENSE](LICENSE)、[创作资源](sources.html)、[动效工具链](ecosystem.html) | `show <id>` 看 `verification.license` 与 `integration.readBeforeUse` |
+
+站点已发布到 [GitHub Pages](https://exasdwyh-commits.github.io/frontend-arsenal/)，`main` 分支推送后自动更新，无需构建。`agent/catalog.json` 是生成物：改动 `src/` 或 `skills/` 后先 `npm run agent:build`，再 `npm run agent:check`。
+
 ## 代码视频库
 
-从主页侧栏进入 `video.html`，可浏览 ClaudeAnimationBase、mg-styles-15、video-shotcraft 和 lemo-opuscar 的项目入口、风格样片及源码链接。15 个风格样片通过原项目在线加载，需要联网；这里提供的是资源索引，不包含原仓库的渲染工具或视频生成能力。原项目代码授权分别为 MIT、MIT、Apache-2.0 和 MIT + CC BY 4.0，使用字体、音乐和其他素材时需查看各项目单独列出的授权条件。
+从主页侧栏进入 `video.html`，分四块：01 项目资源（ClaudeAnimationBase、mg-styles-15、video-shotcraft、lemo-opuscar）、02 风格样片（81 支，mg-styles-15 ×15 + lemo-opuscar ×66）、03 镜头配方（124 个，来自 video-shotcraft）、04 视频工具链（7 项：Remotion、HyperFrames、Motion Design Skill、Image Skill、Voice Skill / openai.fm、Whisper、Creator MCP）。
+
+04 是一张**路由表**，不是能力声明：按「写视频 / 编排 / 素材 / 配音 / 字幕 / 导出」分层告诉你该用哪类工具，标出本地是否已有对应文档，并把 `review-upstream`（远端参考、未本地验证）和「已中文化收录」分开写。Agent 侧对应 `skill:video-toolchain-router`。
+
+样片通过原项目在线加载，需要联网；本库只有索引和方法文档，不含原仓库的渲染工具或视频生成能力。原项目代码授权分别为 MIT、MIT、Apache-2.0 和 MIT + CC BY 4.0；字体、音乐和其他素材需看各项目单独列出的授权条件。工具链里的 Image Skill / Voice Skill / Whisper / Creator MCP 只有上游链接，未在本地安装验证。
 
 ## 技能库
 
-从主页侧栏进入 `skills.html`，收录 **428 个前端真正用得上的 Skill 文档**（设计与美学、设计系统、原型与交互、数据与地图、文档与印刷、媒体与导出、视频与影像、导入与研究 8 类）。这些是 Markdown 方法文档而非代码，原样存于 `skills/`：45 个来自 [baoyu-design](https://github.com/jimliu/baoyu-design)（MIT），30 个来自 [chaojifeng-video-design](https://github.com/mileson/chaojifeng-video-design)（MIT，超级峰的视频设计方法论：主线、分镜、声画节奏、制作与交付验收，含 29 个独立方法文档），1 个来自 [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)（MIT + CC BY 4.0，纯代码做片的导演 skill），1 个来自 [impeccable](https://github.com/pbakaus/impeccable)（Apache-2.0，设计总控 skill：18 个命令覆盖 shape/critique/audit/polish/harden 全链路，上游为 SKILL.md + 45 篇 reference 剧本的多文件包，此处收录主文件），2 个来自 [ai-design-skills](https://github.com/elayadesign/ai-design-skills)（MIT，15.7k★，一套落地页设计系统 + 一套 Figma 内设计系统：前者是 Part A 转化策略（intake 问题清单/页面结构/文案公式/SEO）+ Part B 视觉系统（字体间距圆角动效全部定死具体值），尾部设计值段落可整段改写驱动全篇；后者按 Figma MCP 工作流做变量、文字样式、自动布局与两层颜色 token），41 个来自 [huashu-design](https://github.com/alchaincyf/huashu-design)（MIT，28k★，花叔Design 3.0：HTML-native 设计 skill，主文件 + 40 篇 reference——84 种带样张风格库、三方向选稿流程、动画最佳实践与避坑清单、GSAP 配方集、排版规范、幻灯片/PPTX、分镜与镜头语言、配音与视频导出管线），5 篇来自 overflow.design（站内公开文档：图标 MCP 协议 + 4 篇 Notion 尺寸/上传指南），**4 个来自 [vercel-labs](https://github.com/vercel-labs/agent-skills)（MIT，界面规范审查：100+ 条 Web Interface Guidelines 规则 + 审查技能入口）**——无障碍、焦点、表单、动画、排版、性能、导航状态、触摸交互、暗色主题等规则集，首页的交互与可访问性调优即按此逐条核对，**2 个来自 [emilkowalski/skills](https://github.com/emilkowalski/skills)（MIT，设计工程：Emil Kowalski 的动效打磨方法论 + Apple 风格界面设计）**——动画决策框架、缓动曲线、按压反馈、弹簧与可中断交互、clip-path、拖拽与手势、性能规则，以及审查清单，本轮首页调优即按此逐条核对，**3 个来自 [anothaDev/luci-theme-vantage](https://github.com/anothaDev/luci-theme-vantage)（GPL-3.0-or-later，OpenWrt 的 LuCI 主题 + 实时仪表盘）**——只收前端效果部分：一份真实生产级界面的设计规格（性能预算 128 MB 设备 / 首屏 1 s / 无 CDN 无网络字体）、一份主题契约（渲染顺序、必须提供的挂载点、错误路径），以及本库原创的《Vantage 设计体系提炼》：受限设备上做严肃界面的十条可复用方法，**46 篇来自 [floating-ui/floating-ui](https://github.com/floating-ui/floating-ui)（MIT，32.8★，定位与浮层基建库）**——48 篇文档剔除 react-native 与 migration 2 篇后全收：定位/翻转/shift/内移的算法文档、`useDismiss`/`FloatingFocusManager`/`FloatingDelayGroup` 等 hook 的行为契约、AutoUpdate 滚动监听、平台检测与 CSS 逻辑属性，外加 FAQ 与架构决策记录。页面自带零依赖迷你 Markdown 渲染器（不引 CDN），支持分类/搜索/全文复制/查看原始 `.md`，并可用 `skills.html?skill=<id>` 深链直达单个技能。
+从主页侧栏进入 `skills.html`，收录 **432 个前端真正用得上的 Skill 文档**（设计与美学、设计系统、原型与交互、数据与地图、文档与印刷、媒体与导出、视频与影像、导入与研究 8 类）。这些是 Markdown 方法文档而非代码，原样存于 `skills/`：45 个来自 [baoyu-design](https://github.com/jimliu/baoyu-design)（MIT），30 个来自 [chaojifeng-video-design](https://github.com/mileson/chaojifeng-video-design)（MIT，超级峰的视频设计方法论：主线、分镜、声画节奏、制作与交付验收，含 29 个独立方法文档），1 个来自 [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)（MIT + CC BY 4.0，纯代码做片的导演 skill），1 个来自 [impeccable](https://github.com/pbakaus/impeccable)（Apache-2.0，设计总控 skill：18 个命令覆盖 shape/critique/audit/polish/harden 全链路，上游为 SKILL.md + 45 篇 reference 剧本的多文件包，此处收录主文件），2 个来自 [ai-design-skills](https://github.com/elayadesign/ai-design-skills)（MIT，15.7k★，一套落地页设计系统 + 一套 Figma 内设计系统：前者是 Part A 转化策略（intake 问题清单/页面结构/文案公式/SEO）+ Part B 视觉系统（字体间距圆角动效全部定死具体值），尾部设计值段落可整段改写驱动全篇；后者按 Figma MCP 工作流做变量、文字样式、自动布局与两层颜色 token），41 个来自 [huashu-design](https://github.com/alchaincyf/huashu-design)（MIT，28k★，花叔Design 3.0：HTML-native 设计 skill，主文件 + 40 篇 reference——84 种带样张风格库、三方向选稿流程、动画最佳实践与避坑清单、GSAP 配方集、排版规范、幻灯片/PPTX、分镜与镜头语言、配音与视频导出管线），5 篇来自 overflow.design（站内公开文档：图标 MCP 协议 + 4 篇 Notion 尺寸/上传指南），**4 个来自 [vercel-labs](https://github.com/vercel-labs/agent-skills)（MIT，界面规范审查：100+ 条 Web Interface Guidelines 规则 + 审查技能入口）**——无障碍、焦点、表单、动画、排版、性能、导航状态、触摸交互、暗色主题等规则集，首页的交互与可访问性调优即按此逐条核对，**2 个来自 [emilkowalski/skills](https://github.com/emilkowalski/skills)（MIT，设计工程：Emil Kowalski 的动效打磨方法论 + Apple 风格界面设计）**——动画决策框架、缓动曲线、按压反馈、弹簧与可中断交互、clip-path、拖拽与手势、性能规则，以及审查清单，本轮首页调优即按此逐条核对，**3 个来自 [anothaDev/luci-theme-vantage](https://github.com/anothaDev/luci-theme-vantage)（GPL-3.0-or-later，OpenWrt 的 LuCI 主题 + 实时仪表盘）**——只收前端效果部分：一份真实生产级界面的设计规格（性能预算 128 MB 设备 / 首屏 1 s / 无 CDN 无网络字体）、一份主题契约（渲染顺序、必须提供的挂载点、错误路径），以及本库原创的《Vantage 设计体系提炼》：受限设备上做严肃界面的十条可复用方法，**46 篇来自 [floating-ui/floating-ui](https://github.com/floating-ui/floating-ui)（MIT，32.8★，定位与浮层基建库）**——48 篇文档剔除 react-native 与 migration 2 篇后全收：定位/翻转/shift/内移的算法文档、`useDismiss`/`FloatingFocusManager`/`FloatingDelayGroup` 等 hook 的行为契约、AutoUpdate 滚动监听、平台检测与 CSS 逻辑属性，外加 FAQ 与架构决策记录。页面自带零依赖迷你 Markdown 渲染器（不引 CDN），支持分类/搜索/全文复制/查看原始 `.md`，并可用 `skills.html?skill=<id>` 深链直达单个技能。本轮另增 4 篇库内文档：动效时序判据（LottieFiles MIT 规则的中文化 + Creator MCP 导出交接记录）、Remotion 技能集索引（许可 `review-upstream`）、后台密度基线（自有 ERP 提炼的可粘贴令牌 + 7 项完成度检查）、视频工具链路由（7 项视频工具的本地映射与证据边界）。
 
 效果库管"长什么样"，技能库管"怎么做出来"——两者互补，都归这个仓库收藏。原仓库 53 个 skill 中排除了 8 个非前端项（read-pdf、web-research 等非前端用途，gemini-image、sound-effects 依赖外部 AI 服务，send-to-figma、send-to-canva 是外部导出，另有一对 pptx 导出为重复项）。
 
@@ -61,15 +82,23 @@ WebUI/
 │                           # + 墨渗开屏；按 X 开 X-Ray 拆解模式，右下角可开合成音效
 │                           # 左下角有动效开关，也可用 index.html?motion=off 强制静帧
 ├── effects.html            # 效果图鉴：从 registry.js 渲染，不用手改
-├── video.html              # 代码视频库：四个来源项目的样片与镜头配方索引
+├── video.html              # 代码视频库：01 资源 / 02 81 支样片 / 03 124 镜头配方 / 04 7 项视频工具链
 ├── ecosystem.html          # 动效工具链：18 个上游库按 5 阶段组织 + 14 个「0 成本工作室」仓库 + 18 份可丢给 AI 学的合集 + 7 个上游研读（共 57 条参考，标注授权、能否在浏览器跑、原生等价机制对照）
 ├── claude.html             # Claude 专版：9 条界面判据 + 4 个工程习惯 + 3 篇官方文档 + 6 道验收 + 05 可视化对比台（点击才播的三场景前后对比）
-├── skills.html             # 技能库：428 个前端可用 Skill 文档的浏览/阅读页
-├── skills/                 # 技能文档原样存放（428 个 .md：baoyu-design · MIT、chaojifeng · MIT、lemo-opuscar · MIT+CC BY 4.0、impeccable · Apache-2.0、ai-design-skills · MIT、huashu-design · MIT、overflow.design · 站内公开文档、meta/astryx · MIT、floating-ui · MIT、vercel-labs · MIT、emilkowalski · MIT）
+├── skills.html             # 技能库：432 个前端可用 Skill 文档的浏览/阅读页
+├── skills/                 # 技能文档原样存放（432 个 .md：baoyu-design · MIT、chaojifeng · MIT、lemo-opuscar · MIT+CC BY 4.0、impeccable · Apache-2.0、ai-design-skills · MIT、huashu-design · MIT、overflow.design · 站内公开文档、meta/astryx · MIT、floating-ui · MIT、vercel-labs · MIT、emilkowalski · MIT，另有 4 篇库内原创：motion-design-timing / remotion-agent-skills / dense-admin-baseline / video-toolchain-router）
+├── agent/
+│   ├── README.md           # Agent 使用协议：资源分层、证据规则、从需求到交付、截图验收
+│   ├── catalog.json        # 生成物：机器索引（build 重建，check 校验新鲜度）
+│   └── recipes/            # 配方源：admin-list（整页模板）、project-list（片段组合）
+├── recipes/
+│   └── admin-list/         # 可运行整页模板：index.html + style.css + app.js（五种状态 + 深链）
+├── tools/
+│   └── visual-review.mjs   # 截图评审回路：CDP 逐视口截图 + 硬伤信号 + REPORT.md
 ├── vendor/                 # 第三方上游原样副本（逐文件授权，详见 LICENSE）
 │   └── vantage/            # Vantage 前端效果：4 份主题 CSS + 58 个图标 + NOTICE
 ├── serve.bat               # 双击起本地服务（端口 8080，自动开浏览器）
-├── package.json            # 仅用于 npm start / npx serve
+├── package.json            # npm start / agent:build / agent:check / agent:test / agent:review
 └── src/
     ├── registry.js         # ★ 唯一需要手动维护的文件：效果清单
     ├── engine.js           # 加载器 / 舞台 / 弹窗 / 选型抽屉（一般不用动）
@@ -78,10 +107,11 @@ WebUI/
     ├── skills.js           # 技能库逻辑 + 内置迷你 Markdown 渲染器（零依赖）
     ├── skills.css          # 技能库样式（复用 style.css 的设计 token）
     ├── skills-data.js      # 技能清单（id / 分类 / 描述，由 skills/ 目录生成）
+    ├── scenes.js           # 场景标签源（167 个效果已全部标注，可 grep）
+    ├── video-toolchain-data.js # 视频库 04 板块数据源（与 video-toolchain-router 同口径）
     ├── effects/            # 每个效果一个文件，一个文件导出一个对象
     │   ├── entrance.swarm-rebuild.js  # 第 155 个机制：光标群重建页面（原生复刻 agent-build）
-│   ├── entrance.swarm-rebuild.js  # 第 155 个机制：光标群重建页面（原生复刻 agent-build）
-│   ├── entrance.stagger-in.js
+    │   ├── entrance.stagger-in.js
     │   ├── entrance.wipe-reveal.js
     │   └── ...
     ├── groups.js           # 分组定义（7 组，按"意图"分，不按库名分）
@@ -89,7 +119,7 @@ WebUI/
     │   └── anime.min.js    # anime.js v3.2.2（MIT）本地副本，stagger-in 离线也能跑
     ├── portal.js           # 首页动态层：四场景实时短片（可交互）+ 墨渗开屏 + 数字滚轮
     │                       # + 理念逐字充能 + X-Ray 拆解模式 + 合成音效（JS 失效内容仍可读）
-    └── library.js          # 首页全库搜索：655 条索引、跳转规则、分段滑块
+    └── library.js          # 首页全库搜索：676 条索引、跳转规则、分段滑块
 ```
 
 ## 加一个效果的完整流程（3 步）
@@ -147,7 +177,7 @@ export const EFFECTS = [ /* ... */ magneticBtn ];
 
 ### 按场景选型
 
-图鉴保留原有动效分组，并支持按界面位置、使用目的、触发方式和项目类型交叉筛选。场景标签目前只覆盖已人工整理的一部分效果，其他效果显示“场景待整理”，仍可通过分组和关键词访问。效果详情中，骨架屏提供列表和表格场景预览，磁吸按钮提供品牌首屏场景预览。
+图鉴保留原有动效分组，并支持按界面位置、使用目的、触发方式和项目类型交叉筛选。167 个效果已在 `src/scenes.js` 中全部标注场景，不再出现"场景待整理"；词表固定为 places 33 / goals 11 / triggers 8 / projects 19。效果详情中，骨架屏提供列表和表格场景预览，磁吸按钮提供品牌首屏场景预览。
 
 标签维护在 `src/scenes.js` 的 `entries` 中，键为效果 ID，字段为 `places`、`goals`、`triggers`、`projects`（均为字符串数组）。新效果也可以直接提供 `scenes` 属性，其优先级高于集中维护的条目。标签应根据实际用途人工填写，不确定时留空。场景预览是选型示意，骨架屏示意适配了不同布局，并非原始效果代码的直接嵌入。
 
@@ -251,6 +281,23 @@ Electron 的 pro-drag/pro-no-drag 拖拽区机制因浏览器无法演示未收�
 4. **选择记忆** — `localStorage` 记住，刷新不丢
 
 每条机制在详情里除了「实战注意」（怎么调、坑在哪），还有一条**「什么时候别用」**——写在 `src/avoid.js`，按 id 索引，一句一个具体阈值或条件（如「每帧 O(n²) 的斥力，节点超 150 要换四叉树」）。没写具体条目的机制会退到分组的兜底规则，所以新增效果不会露出空白。
+
+## 整页模板与视觉验收
+
+`recipe:admin-list` 是本库第一张**整页模板**（`layer: template`），与 `recipe:project-list` 这类片段组合分开计。`coverage.verifiedTemplates` 只统计整页且运行时与移动端都实测通过的配方，当前为 **1**。
+
+模板文件在 `recipes/admin-list/`：`index.html`（结构）、`style.css`（令牌）、`app.js`（渲染与状态）。本地预览：`npm start` 后访问 `http://localhost:8080/recipes/admin-list/index.html`；用 `?state=ready|loading|empty|error|denied` 直达五种状态，`?page=2` 看翻页。它把 `skills/dense-admin-baseline.md` 的令牌落成了真实页面：骨架、空、错误、无权限、长文本截断、零值与缺失区分都在这一个文件里。
+
+改完页面不要凭描述说"好了"，跑：
+
+```sh
+npm run agent:review                                              # index + effects，1440 / 390
+node tools/visual-review.mjs --url "recipes/admin-list/index.html?state=error" --widths 1440,390
+```
+
+零依赖：内置静态服务 + Chrome DevTools 协议 + Node 内置 WebSocket。产出 `tools/review/<时间戳>/REPORT.md` + 各视口 PNG。自动信号只挑硬伤——横向溢出、缺 `title`/`lang`/`viewport`、图缺 `alt`、占位链接、console 错误、正文为空、字号 < 12px；层次、密度、状态、节奏必须人看图。报告写"无硬问题"只表示没坏，**不表示好看**。`tools/review/` 已 gitignore。
+
+一次真实收获：第一版商品名写了 `max-width + overflow:hidden + text-overflow:ellipsis` 却没生效——`<span>` 是 inline，`max-width` 对它无效，390 下表格被长文本撑宽又裁列。修法和自查条件已收进 `skills/dense-admin-baseline.md` §3.1。
 
 ## 已知约束（踩过的坑）
 

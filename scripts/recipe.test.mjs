@@ -28,3 +28,11 @@ test('拒绝缺失效果、属性或降动效说明的无效配方', () => {
   assert.match(errors, /controls/);
   assert.match(errors, /reducedMotion/);
 });
+
+test('layer 只接受 template 与 composition', () => {
+  const known = new Set(['effect:stagger-in']);
+  const slots = [{ id: 'rows', effects: [{ id: 'effect:stagger-in', controls: ['opacity'], reducedMotion: 'static' }] }];
+  assert.deepEqual(validateRecipe({ id: 'recipe:x', layer: 'template', slots }, known), []);
+  assert.deepEqual(validateRecipe({ id: 'recipe:y', slots }, known), []);
+  assert.match(validateRecipe({ id: 'recipe:z', layer: 'page', slots }, known).join(' '), /layer/);
+});

@@ -2,7 +2,7 @@
    engine.js —— 加载器 / 舞台 / 弹窗 / 选型抽屉
    一般不用动。要改交互体验才碰这个文件。
    ============================================================ */
-import { EFFECTS } from './registry.js?v=20261123';
+import { EFFECT_INDEX as EFFECTS } from './effect-index.js';
 import { GROUPS, GROUP_MAP } from './groups.js';
 import { avoidOf } from './avoid.js?v=20261123';
 import { sceneFor, dimensions, scenePreview } from './scenes.js';
@@ -57,6 +57,11 @@ export async function mount(fx, el) {
   el.innerHTML = '';
   const destroy = await fx.init(el, { ensure, loadScript });
   return typeof destroy === 'function' ? destroy : () => {};
+}
+
+async function loadEffect(entry) {
+  const { default: fx } = await import(entry.modulePath);
+  return fx;
 }
 
 export function unmount(id) {
@@ -122,19 +127,21 @@ const fitPreview = (stage, fit) => {
 document.querySelectorAll('[data-stage]').forEach(stage => {
   const id = stage.dataset.stage;
   stage.addEventListener('click', async () => {
-    if (running.has(id)) return;
-    const fx = byId[id];
+    if (running.has(id) || stage.hasAttribute('aria-busy')) return;
+    stage.setAttribute('aria-busy', 'true');
+    stage.innerHTML = '<div class="ph">加载中…</div>';
     try {
+      const fx = await loadEffect(byId[id]);
       stage.innerHTML = '<div class="fit"></div>';
       const fit = stage.querySelector('.fit');
       const d = await mount(fx, fit);
       const ro = new ResizeObserver(() => fitPreview(stage, fit));
       ro.observe(fit);
       running.set(id, () => { ro.disconnect(); d(); });
-    } catch (err) {
-      stage.innerHTML = `<div class="ph">加载失败<br>
-        <span style="color:#c04">${err.message}</span><br>
-        <span style="color:#4a5368">这个效果自带降级实现，或需联网取库</span></div>`;
+    } catch {
+      stage.innerHTML = '<div class="ph">加载失败，点击重试</div>';
+    } finally {
+      stage.removeAttribute('aria-busy');
     }
   });
 });
@@ -158,46 +165,77 @@ document.addEventListener('click', e => {
 /* ---------- 弹窗 ---------- */
 const modal = document.getElementById('modal');
 const aiBtn = document.getElementById('mAi');
+const copyBtn = document.getElementById('mCopy');
+let modalVisit = 0;
+let modalEffect = null;
 let modalDestroy = null;
 
 async function openModal(id) {
   const fx = byId[id];
+  const visit = ++modalVisit;
+  modalDestroy?.();
+  modalDestroy = null;
+  modalEffect = null;
+  aiBtn.disabled = copyBtn.disabled = true;
   document.getElementById('mTitle').textContent = fx.name;
   document.getElementById('mSub').textContent = fx.desc;
   document.getElementById('mDeps').textContent = '依赖：' + fx.deps;
-  document.getElementById('mCode').textContent = fx.code;
+  const code = document.getElementById('mCode');
+  code.textContent = '正在加载代码…';
   document.getElementById('mNote').textContent = '实战注意：' + fx.note;
   /* 反例：不是所有机制都适用所有场景，先讲清楚别在哪用 */
   const av = avoidOf(fx);
   const avEl = document.getElementById('mAvoid');
   avEl.hidden = !av;
   avEl.textContent = av ? '什么时候别用：' + av : '';
-  aiBtn.dataset.id = id;
-  const st = document.getElementById('mStage');
+  const previousStage = document.getElementById('mStage');
+  const st = previousStage.cloneNode(false);
+  previousStage.replaceWith(st);
   const panel = document.getElementById('scenePanel');
   panel.hidden = !['skeleton-shimmer', 'magnetic-btn'].includes(id);
   panel.innerHTML = panel.hidden ? '' : `<div class="scene-heading"><div><b>场景预览</b><p>在界面中观察效果的应用方式</p></div><div class="scene-tabs">${id === 'skeleton-shimmer' ? '<button data-scene="list">动态列表</button><button data-scene="table">数据表格</button>' : '<button data-scene="brand">品牌首屏</button>'}</div></div><div id="sceneCanvas"></div>`;
-  let sceneDestroy = null;
-  panel.onclick = async event => {
-    const button = event.target.closest('[data-scene]');
-    if (!button) return;
-    if (sceneDestroy) sceneDestroy();
-    panel.querySelectorAll('[data-scene]').forEach(item => item.classList.toggle('on', item === button));
-    const canvas = panel.querySelector('#sceneCanvas');
-    canvas.innerHTML = scenePreview(id, button.dataset.scene);
-    if (id === 'magnetic-btn') sceneDestroy = await mount(fx, canvas.querySelector('.scene-effect'));
-  };
-  panel.querySelector('[data-scene]')?.click();
+  panel.onclick = null;
+  st.innerHTML = '<div class="ph">加载中…</div>';
   modal.classList.add('on');
+  let sceneDestroy = null;
+  let stageDestroy = null;
+  modalDestroy = () => { stageDestroy?.(); sceneDestroy?.(); };
   try {
-    const destroy = await mount(fx, st);
-    modalDestroy = () => { destroy(); if (sceneDestroy) sceneDestroy(); };
-  } catch (err) {
-    st.innerHTML = `<div class="ph">加载失败：${err.message}</div>`;
+    const implementation = await loadEffect(fx);
+    if (visit !== modalVisit) return;
+    modalEffect = implementation;
+    code.textContent = implementation.code;
+    aiBtn.disabled = copyBtn.disabled = false;
+    panel.onclick = async event => {
+      const button = event.target.closest('[data-scene]');
+      if (!button || button.classList.contains('on')) return;
+      sceneDestroy?.();
+      panel.querySelectorAll('[data-scene]').forEach(item => item.classList.toggle('on', item === button));
+      const canvas = panel.querySelector('#sceneCanvas');
+      canvas.innerHTML = scenePreview(id, button.dataset.scene);
+      if (id !== 'magnetic-btn') return;
+      try {
+        const destroy = await mount(implementation, canvas.querySelector('.scene-effect'));
+        if (visit === modalVisit) sceneDestroy = destroy;
+        else destroy();
+      } catch {
+        if (visit === modalVisit) canvas.textContent = '场景加载失败';
+      }
+    };
+    panel.querySelector('[data-scene]')?.click();
+    const destroy = await mount(implementation, st);
+    if (visit === modalVisit) stageDestroy = destroy;
+    else destroy();
+  } catch {
+    if (visit !== modalVisit) return;
+    st.innerHTML = '<div class="ph">演示加载失败</div>';
+    if (!modalEffect) code.textContent = '代码加载失败，请关闭后重试。';
   }
 }
 
 function closeModal() {
+  if (!modal.classList.contains('on')) return;
+  modalVisit++;
   modal.classList.remove('on');
   if (modalDestroy) modalDestroy();
   modalDestroy = null;
@@ -209,7 +247,6 @@ document.getElementById('mClose').onclick = closeModal;
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-const copyBtn = document.getElementById('mCopy');
 copyBtn.onclick = async () => {
   try {
     await navigator.clipboard.writeText(document.getElementById('mCode').textContent);
@@ -252,7 +289,7 @@ function aiPrompt(fx) {
 }
 
 aiBtn.onclick = async () => {
-  const fx = byId[aiBtn.dataset.id];
+  const fx = modalEffect;
   if (!fx) return;
   try {
     await navigator.clipboard.writeText(aiPrompt(fx));
@@ -332,7 +369,7 @@ renderDrawer();
 
 /* ---------- 搜索与场景筛选 ---------- */
 document.getElementById('cnt').textContent = `${EFFECTS.length} 个效果 / ${GROUPS.length} 组`;
-document.getElementById('subCount').textContent = `按效果意图选型 · ${EFFECTS.length} 个已验证机制`;
+document.getElementById('subCount').textContent = `按效果意图选型 · ${EFFECTS.length} 个动效机制`;
 const filtersEl = document.getElementById('filters');
 const taggedCount = EFFECTS.filter(sceneFor).length;
 filtersEl.innerHTML = dimensions.map(([key, label]) => {
@@ -370,10 +407,12 @@ document.getElementById('emptyReset').addEventListener('click', resetFilters);
 applyFilters();
 
 /* ---------- 深链：#效应id 直接开弹窗，方便发给别人 ---------- */
-if (location.hash) {
+function openLinkedEffect() {
   const id = location.hash.slice(1);
   if (byId[id]) openModal(id);
 }
+addEventListener('hashchange', openLinkedEffect);
+openLinkedEffect();
 
 /* ---------- 卸载清理 ---------- */
 window.addEventListener('beforeunload', () => running.forEach(d => typeof d === 'function' && d()));

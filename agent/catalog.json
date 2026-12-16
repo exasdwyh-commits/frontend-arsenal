@@ -3,19 +3,23 @@
   "protocol": "agent/README.md",
   "coverage": {
     "effects": 167,
-    "skills": 428,
+    "skills": 432,
     "videos": 81,
-    "effectsWithScenes": 68,
-    "recipes": 1,
-    "verifiedTemplates": 0
+    "effectsWithScenes": 167,
+    "recipes": 2,
+    "verifiedTemplates": 1
   },
   "fingerprints": {
-    "agent/recipes/project-list.json": "6dd87cb08654dd0c6fe1715174fed8742b6c9d3b2a698568667e1a3468471b49",
+    "agent/recipes/admin-list.json": "8d4438b7c62ec7e0e5617b65d7fbd5e3d81764e15185ff1905b87ec913d811db",
+    "agent/recipes/project-list.json": "f6ab8819ae21ca34c279dfc6ce641ed36b77b1edfdc4783cb8e7272234b5787e",
+    "recipes/admin-list/app.js": "8d4ef2948838353073f19cd2d3812dc72e74c5a0bb6239dabef65758f21f7959",
+    "recipes/admin-list/index.html": "4e6a6d1ff225b22e5b9942de119026ff1e1909d6443f14711c2af3d6c98bca24",
+    "recipes/admin-list/style.css": "6b8eb6a3553c1deca500b5c348fb4f7b17ac6ca30b7d84475a54b03b2b0a0bd3",
     "recipes/project-list/app.js": "9572f8621d11adcc49f942d884bc512316361c256613c4f72c0b7f51cd2af7ff",
     "recipes/project-list/index.html": "a77f283c5dc9f76a23770f7eef1e54f6fbbc54852262d5d96c0e1e9f10b736fd",
     "recipes/project-list/style.css": "16900aa7b8dc583ebab71f990599fe52720dbb907224d468285cd298154e4754",
-    "scripts/agent-catalog.mjs": "88090a672a84cf9fd5b0208d0874aaccd2c150a829e60a65a886320f7c9633bc",
-    "scripts/recipe-validator.mjs": "a586e260d5f1490c3defda0902eae12c9f28633e55ab4515dbda060e72fd0ec4",
+    "scripts/agent-catalog.mjs": "982ce9f5b521cb214803844cb65b76d87009d560bf8e4aaeaa4d2d446031f39b",
+    "scripts/recipe-validator.mjs": "14547d6f360b589d8bf2c94b5f9fc261c01e544b191cebbfa64a2bde535859d0",
     "skills/3d-object.md": "12953200adda97bd6c41d74d57fd3395832b440e9b70520676e3d59cfccb7d43",
     "skills/animated-video.md": "dbcd3fb0fb48cc55dc375a03d02dc4f4036ec4cef2ac79548b036c1dff9c123a",
     "skills/ask-the-user.md": "eed013f87585b98d9427ee77e5130828bb4ef8dcbcf94be23ee5ad56e5b47e84",
@@ -303,6 +307,7 @@
     "skills/create-design-system.md": "c51e3939eaf5f413704c0688c022cbb16de6f8b70ce661fdc3a2869382990088",
     "skills/data-science.md": "c29492570fdf569642c754278b84e5a9c52403a175cbfde498773df83bb78970",
     "skills/data-visualization.md": "58ff647cb0e46c8f61cf84dad895612ead3437a1bc06ea0729835f7f6de2dc66",
+    "skills/dense-admin-baseline.md": "ac06d1205af2fcff697293ff6246903ec921a55ff56f4911988ec8ed49eebd7f",
     "skills/design-components.md": "c01ea7e682b4eaed0a34ff07e05608149b63e696b2ae74354db94ebb7b1d900c",
     "skills/design-feedback.md": "2eebf12b5f2924d1306878324335610c96b69c38b189160df639c5959e22595d",
     "skills/design-system-authoring-guide.md": "04a2fd1bf2c12ab4b2e5101bca082ede76c973cb62bfecb8dcac1be14215e91d",
@@ -422,12 +427,14 @@
     "skills/make-tweakable.md": "5447f8ec64309d1e1a15ce19dc288d04fdc57c4926f882d2917f2542dc698c55",
     "skills/maps-geography.md": "6caceaeddd48fdd4cf6ff76168d82a0155fb083cad4b084e64324a230c089ca1",
     "skills/mobile-prototype.md": "1b9e43553980b289d69e494a13c63c7eafb380b690a5c5a70b9191a6782e1d6b",
+    "skills/motion-design-timing.md": "f8fc2fee4327c48b690f1c9d2eaa8b6785417118123c9d10c719f7e5947b7675",
     "skills/options-stack.md": "35876fb848948dcaaac27dc2bc99b5206c0fb9d05bb9ffb60421e9e819772350",
     "skills/overflow-agents.md": "6e89fdf9ef0dedf0a8110eaa883caf7155e31d4a2e60246bd36f5533a8f9620a",
     "skills/overflow-notion-cover-size.md": "a009c521d6b5daedbab6a53324ef48ad5f5f216fceac7f986c1cbf2af223b91d",
     "skills/overflow-notion-icon-size.md": "19f4b1f560585d1550c97ca395ed482bd38ff2e999f051d976af758ea7929fb2",
     "skills/overflow-notion-icons-figma.md": "66d1d57b0be69a2859810c4eac91997ec721b8e01fd419c69aeb4edaf34fc758",
     "skills/overflow-notion-icons-upload.md": "a950f8e41a25703b8f7d4bc21f6bf355cd734477ee4972a76c4d7f9cc26e6cd4",
+    "skills/remotion-agent-skills.md": "3ae8a0f0319c7cfb5205f4c036af7b07d0e7f12473005651fca258068f6e0c94",
     "skills/save-as-pdf.md": "36bd1bfcbb7534537e679064ede988f6780016dbfdaaf19078a4618736f6a989",
     "skills/save-as-standalone-html.md": "e59d1c68cc0dd7d3cbedcfa816590a6457a4b4f8bcf082983a8d9d12838a6138",
     "skills/social-media-content.md": "47f6a6c4a6b3d949795eb2ddb9732c7b642cb2aab9f1a30c3d7e9a311dce189b",
@@ -441,6 +448,7 @@
     "skills/vantage-spec.md": "74ccc2a01427215fc7b3260e9e1b2fba654f5d31dcbcbc97d26cd4845bcde8c4",
     "skills/vercel-web-design-guidelines.md": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f",
     "skills/vercel-web-interface-guidelines.md": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234",
+    "skills/video-toolchain-router.md": "44c11def4ba644cba59a78bffae5694ace18203c34059de974a2d17bfa98ef64",
     "skills/watercolor-illustration.md": "63f7874c490257b796ed037e716b60b4a473ba89476d062d184b143e4d62851f",
     "skills/website-landing-page.md": "e5b4bd8a06ad5bd3ca54c906b33da415d3ec6004ddb749faa539222fd7165337",
     "skills/wireframe.md": "c98e5d3e4822be61f484335c6b4386811a517a151498ee4a89a251dddaf3f008",
@@ -499,7 +507,7 @@
     "src/effects/entrance.spring-modal.js": "863da6473796fc437bc51f9e302ea2dbef3b46e6e090a20fc664febb379cec08",
     "src/effects/entrance.stagger-in.js": "11487e19b91ec8d93f1bb87149a211f329fa39527e86e50121e7f7223faadd44",
     "src/effects/entrance.svg-morph.js": "6f971a2909bfbc1b4fde7b54d986146de4e229fb4112b80caf84325d692921d2",
-    "src/effects/entrance.swarm-rebuild.js": "e74af92e2419168581bfc648da32c78b224b4508e15c18c72b5d4aea3f1be4d7",
+    "src/effects/entrance.swarm-rebuild.js": "1c45c8ef271a535c305d1fd0f0870a0e5ed53d13e6b67f0dcf76d6c4e19bea42",
     "src/effects/entrance.text-scramble.js": "0871ae4f46d7ec2734141fa6cdfa0804234d0369658c1f64e02d67fc46926e56",
     "src/effects/entrance.tooltip-delay-group.js": "904af6cf88f1b13848cb998a4f3d5e223f88f48322dbbaacd135030b3c69b755",
     "src/effects/entrance.tr-blur-fade.js": "e5c2623da60226d83e82b89a0eaf13415c2b6cc2f71435cb11e31411e9766a06",
@@ -611,11 +619,11 @@
     "src/effects/space.rtl-logical.js": "d8445f269b1da33069e9a3a861d910ca9835c7774eb52dc35838fdab3679255a",
     "src/effects/space.smart-anchor.js": "87ecfdd33f579e3b3085f20db3076a019f5b467db8b474d904cc35fbc43a893c",
     "src/effects/space.three-cube.js": "6eea541e1536c09cf3771161f25c17e4ee24339a829c96d1950ebd8f15360972",
-    "src/engine.js": "8af3e2c40d9f1c81870aa5d8ddedfac2f1f719ecf07bfe2676157b710b868045",
+    "src/engine.js": "5d71df75730f48cad19ffde29cb7cf926c42d8cc359ca540365cdc6041ecd618",
     "src/groups.js": "e9c9d42342165e3d34baa262ecf8fb4b59a826dad92db892cf7ec58ec5e31571",
     "src/registry.js": "1732fe02efa9db5b0de972f8308884ff5e6144382004f8e74524f6539bfa6aee",
-    "src/scenes.js": "7d7fc1b410e1d2177de5a75437260d0d9fcc3c49a0e76499e1bc21ff9f64a2f4",
-    "src/skills-data.js": "238a39c424ecf7c58fd51de987d22532e76e37576f88cc18e41f4c535e87d9b8",
+    "src/scenes.js": "a983f3290d85d78ae4a69899aa20ba4465ba369471f364f7480fb510dfbaec85",
+    "src/skills-data.js": "90741c3846af0a97a79109b94d48560c31cbb6de9f928dfe9c37605160c0450b",
     "src/video-data.js": "1b8adc601b8d157493af2904bec19c8b8a59b8f732e37753cf3b7b688cff7d0b"
   },
   "resources": [
@@ -679,8 +687,24 @@
       "technology": "SVG + 原生 JS",
       "declaredDependencies": "无",
       "notes": "边框流光用「彗星段」实现——一段占 pathLength=100 的短 dash（约 22%）沿 rect 跑，跑完后淡去，同时一条 strokeDashoffset 从 100→0 的常亮细边接力留下，读作「描完退火成边框」。pathLength 归一化后 dash 数学全是百分比，跟实际周长解耦。内容用 opacity+translateY 提亮上浮（back-out 过冲）。整面别一上来全亮——暗态先铺满，逐格通电的对比才在。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "卡片",
+          "数据看板"
+        ],
+        "goals": [
+          "内容呈现",
+          "营造氛围"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "品牌官网",
+          "管理后台"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -709,8 +733,22 @@
       "technology": "纯 CSS 3D + 原生 JS",
       "declaredDependencies": "无",
       "notes": "每叶是 preserve-3d 的双面板：正面 A 切片、背面 B 切片（背面预转 180°，翻满后才不镜像），都挂 backface-visibility:hidden，靠它决定哪一面朝前。切片用「外层裁剪 + 内层整页负偏移」对位（left:-i*stripW），否则翻过来的 A/B 会各自散开对不齐。翻面用弹簧错峰（前疏后密 t^0.78），两页反差越大每叶越读得清；翻到 90° 时叶片侧立露出叶后暗槽，要给暗槽铺底色，不然会透出舞台背景。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场",
+          "片头"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -739,8 +777,22 @@
       "technology": "Anime.js v4",
       "declaredDependencies": "animejs@4 (可选)",
       "notes": "必须先把 pathLength 归一化成 100，否则 dasharray 要依赖各浏览器 getTotalLength 的差异，Firefox 与 Chrome 会有 1~2px 的收尾残留；stroke-linecap: round 时首尾端点会露出一个圆头，anime v4 内部会临时切成 butt 再切回来。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "标题",
+          "图片"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -769,8 +821,21 @@
       "technology": "Anime.js v4",
       "declaredDependencies": "animejs@4 (可选，无库自动降级到内置实现)",
       "notes": "Anime v4 的 ease 名是 outExpo / outQuint 这种 PascalCase，v3 的 easeOutExpo 在 v4 里直接报错；Back 的 overshoot 默认 1.7，超过 3 会冲出容器，Elastic 的 amplitude 被 clamp 在 1~10。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "面板"
+        ],
+        "goals": [
+          "风格统一"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "设计系统"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -847,8 +912,22 @@
       "technology": "GL Transitions",
       "declaredDependencies": "无（原生 WebGL）",
       "notes": "生产环境直接引 gl-transitions 官方 GLSL 库，换一个片段文件就能从\"溶解\"变\"波纹\"。自己写过渡迟早会卡在边缘处理上。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场",
+          "片头"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1017,8 +1096,22 @@
       "technology": "原生 JS",
       "declaredDependencies": "无",
       "notes": "三条硬约束：① 连续点击必须从\"当前中间高度\"接着走，不能从记录值重来（否则会跳）；② 收起前若触发按钮已滚出视野，先把它拉回来，否则阅读位置丢失；③ 减少动态效果时直接切换，最终状态必须与动画结束时完全一致。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "面板"
+        ],
+        "goals": [
+          "交互反馈"
+        ],
+        "triggers": [
+          "点击"
+        ],
+        "projects": [
+          "管理后台",
+          "设置页"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1096,8 +1189,21 @@
       "technology": "原生 JS",
       "declaredDependencies": "无",
       "notes": "下落用重力公式 y=D*(t/T)²（不是线性），落地后两段衰减弹跳用抛物线 4u(1-u) 拼接。保体积靠 scale 反向（下落拉伸 scaleY↑ 则 scaleX≈1/scaleY），触地挤压用阻尼余弦 e^(−t)·cos(t) 叠三次冲击。歪角站定要按 sin|θ| 抬起字让底角贴地，否则会穿地面。字符必须用 inline-block 撑出自然字宽（放一个 visibility:hidden 占位字），运动只走 transform 不改排版。运动模糊层四周要外扩 padding，否则 SVG 滤镜按元素盒计算会把拖影裁成硬边。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "标题"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1174,8 +1280,22 @@
       "technology": "原生 JS + CSS mask",
       "declaredDependencies": "无",
       "notes": "显影靠 mask-image 径向渐变（不是 opacity 淡入）——被光\"照到\"的像素才可见，边缘 feather 让光有软前沿。半径必须全程线性匀速（别加缓动），否则前 1/3 就盖满全屏、扩张动作撑不满时长。光晕叠层和 mask 分开：mask 控制\"显不显影\"，上面再叠一层白热 radial-gradient 做光心本身的辉光，两者都跟同一个 cx/cy/r 走。mask 的透明-不透明区间是百分比，要按 (r-feather*.25)/(r+feather) 反算，别写死。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场",
+          "片头"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1204,8 +1324,23 @@
       "technology": "纯 CSS + 原生 JS",
       "declaredDependencies": "无",
       "notes": "核心是两层运动量级和速度要拉开：单项位移 44px 但动作快（24 帧到位），容器漂移 96px 却慢一个数量级（≈0.8px/帧全程线性）——量级是单项的 2 倍、速度是 1/10，才读作「呼吸」而非「一起往上飘」。漂移全程线性不回位，末帧就是完整海报。逐项用「对焦」语言：scale 0.82→1 + blur 8px→0 + 上移，软 back 过冲只 ~1.5%（几乎读不出，只把落位那帧扣住）。图标晚 2 帧、快捷键晚 4 帧落定做跟随。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "列表",
+          "菜单"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "品牌官网",
+          "管理后台"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1234,8 +1369,21 @@
       "technology": "SVG + 原生 JS",
       "declaredDependencies": "无",
       "notes": "马克笔不是等宽描边——起笔收细、中段饱满、收笔收尖，所以先用 JS 沿中轴生成一个「变宽多边形」路径（上下轮廓各一串点再闭合），不能用 stroke-dashoffset 画等宽线糊弄。揭示靠一个从左往右长的 clipPath 矩形，不是移动路径本身。毛糙边用 feDisplacementMap（低频位移）+ 高频噪声阈值镂空做飞白，两层 filter 缺一不可。mix-blend-mode:multiply 才能「印进」底色而不是浮在上面。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "标题"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1264,8 +1412,21 @@
       "technology": "CSS mask + registerProperty",
       "declaredDependencies": "无",
       "notes": "核心坑（原库注释）：把 var(--t) 写在 WAAPI 的 keyframe 值里，会在 keyframe 解析时按基准样式代入初值 0 并焊死，导致遮罩永不扫过——所以渐变字符串必须放样式表（用 [data-mask=xxx] 属性选择器建规则），动画只驱动变量本身。用 CSS.registerProperty 把 --t 注册成 syntax:'<number>'，CSS 才能把它当数字插值（不注册也能文本代入 calc，但没法用 @keyframes/WAAPI 平滑动画）。多个遮罩层用逗号拼进同一个 mask-image 是「取并集」（默认 mask-composite:add），box/diamond/plus 就靠四条边带并成一个洞。checker/dissolve 要配 mask-size 分块，lead-lag 两条 lane 错峰才有棋盘交替感。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1294,8 +1455,22 @@
       "technology": "SVG + 原生 JS",
       "declaredDependencies": "无",
       "notes": "灯管辉光用「四层同路径描边」叠出来（宽软晕/中晕/色芯/白热芯），比 filter:blur 便宜且锐利，关键是 opacity 逐层递减。两颗亮头用同一个 path 配不同 stroke-dasharray/dashoffset——一个从 0 正着画、一个从 1000 反着画，pathLength=1000 归一化后 dash 数学才好算。荧光管启辉/熄灭用一段固定数组的确定性闪烁（不是随机），保证每次播放一致。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "面板",
+          "标题"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1324,8 +1499,21 @@
       "technology": "SVG + 原生 JS",
       "declaredDependencies": "无",
       "notes": "点亮必须是硬切（opacity 0↔1，无中间态），加了慢扫就失去「啪」的一下的冲击。空心字用 -webkit-text-stroke 而不是 text-stroke，Safari/Chrome 只认前者。缩放期的运动模糊用「相邻两帧 scale 差 × 系数」近似，比真高斯便宜且够用。虚线圆自转到点亮那刻要「刹停」再滑 6°，内圈刻度环继续反向转——一个停一个不停，锁定感才出来。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "标题"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1354,8 +1542,21 @@
       "technology": "OpenToonz（动画检查器）",
       "declaredDependencies": "无",
       "notes": "残影必须\"降透明度 + 换色相\"两件事一起做：只降透明度会跟背景糊成一片，只换色相又抢不掉注意。前后帧各留 2 帧就够，再多就只剩一团。做逐帧对比时把过渡设成 0s（帧是跳变，不是插值），这正是它和补间动画最大的区别。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "面板"
+        ],
+        "goals": [
+          "风格统一"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "设计系统"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1384,8 +1585,21 @@
       "technology": "原生 JS + CSS 3D",
       "declaredDependencies": "无",
       "notes": "槽宽度用一个 visibility:hidden 的「当前词」撑住，绝对定位的新旧词在它之上飞进飞出——这样句子左端纹丝不动，不会因词长不同而抖动。绕滚筒翻入靠 transform-origin 分上下：入场 origin 在顶（rotateX -38°→0，像翻上来），出场 origin 在底（0→34°，像翻下去），配 perspective 才有滚筒感。纵向运动模糊按真实速度算（相邻两帧位移差），静止时必须归 0，否则糊死。词长不一的槽要用 inline-block + 绝对定位叠放，别让 flex 去排。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "标题"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1553,8 +1767,22 @@
       "technology": "react-spring",
       "declaredDependencies": "react-spring (可选)",
       "notes": "useTransition 的 key 一旦不是稳定值（比如用 index），删中间项时整列会\"错位重播\"。另外 leave 阶段的 force=true 会让弹簧丢掉速度，出场的回落会突然变线性——想要自然的退出要传 force: false 并让 from 与 to 反向。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "列表",
+          "表格"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "数据更新"
+        ],
+        "projects": [
+          "管理后台"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1583,8 +1811,23 @@
       "technology": "Anime.js v4",
       "declaredDependencies": "animejs@4 (可选)",
       "notes": "Anime v4 的 spring 只接受 bounce 或 duration 二选一，同时给会被 calculateSDFromBD 覆盖；bounce 范围 -1~1，负值是过阻尼（不出弹、只是慢收尾），不是\"更大弹\"。damping 被 clamp 到 300 以内防止求解器爆掉。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "卡片",
+          "列表"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "管理后台",
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1701,8 +1944,21 @@
       "technology": "anime.js / MorphSVG 思路（原生采样实现）",
       "declaredDependencies": "无",
       "notes": "两条路径的命令数、顺序不同，就不能直接插值 d，必须先按长度采样成同样多的点再点对点插值。采样 48~96 个点足够：少了拐角变圆，多了每帧拼的字符串太长。起点必须对齐（同方向、同起始位置），否则图形会\"拧\"着过去。getTotalLength 要等元素真的进了文档才准，不能对游离节点取长度。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "图片"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "点击"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1780,8 +2036,21 @@
       "technology": "原生 JS",
       "declaredDependencies": "无",
       "notes": "乱码集里不要放 CJK 字符——宽度不一会让整行跳动。只用等宽 ASCII 符号（!#$%&*+<=>?@）。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "标题"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1858,8 +2127,21 @@
       "technology": "GL Transitions",
       "declaredDependencies": "无（原生 WebGL）",
       "notes": "6x6 采样等于每像素 36 次纹理读取，移动端必掉帧。生产环境降到 3x3，或改用两次一维高斯分离。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1888,8 +2170,21 @@
       "technology": "GL Transitions",
       "declaredDependencies": "无（原生 WebGL）",
       "notes": "OCTAVES=4 的 fbm 在 560x300 下每像素 4 次噪声采样，移动端改成 2 层。火线颜色必须带 HDR 亮度（乘 2 以上）才在合成后仍然发亮，直给 vec3(1.0,0.5,0.0) 会发灰。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1918,8 +2213,21 @@
       "technology": "GL Transitions",
       "declaredDependencies": "无（原生 WebGL）",
       "notes": "只有 4 行却效果很好，秘诀是 smoothstep 里的 +p.x：让推进边缘随横坐标倾斜，形成斜向扫过。去掉它就变成呆板的中心缩放。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1948,8 +2256,21 @@
       "technology": "GL Transitions",
       "declaredDependencies": "无（原生 WebGL）",
       "notes": "位移量必须和 progress 联动衰减，否则过渡中途画面整体偏出边界。strength 超过 1.5 会看到明显边缘撕裂。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -1978,8 +2299,21 @@
       "technology": "GL Transitions",
       "declaredDependencies": "无（原生 WebGL）",
       "notes": "Sobel 核必须做 8 邻域加权（对角权重 1、正交权重 2），只用 4 邻域会漏掉细线。edge_thickness=0.001 是相对 UV 的，按 560px 宽算只有 0.56 像素，想更明显要调到 0.003。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2008,8 +2342,21 @@
       "technology": "GL Transitions",
       "declaredDependencies": "无（原生 WebGL）",
       "notes": "三个通道用三个不同的位移系数（0.2 / 0.3 / 0.5），用同一个就没有色散感。floor(progress*1200) 制造的是整帧跳变而非平滑位移，这才是故障感的来源。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "游戏化产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2038,8 +2385,21 @@
       "technology": "GL Transitions",
       "declaredDependencies": "无（原生 WebGL）",
       "notes": "mod(rp,1.0) 之后必须判 onEnd，否则终点那格会被当成普通格子旋转。CosInterpolation 用 -cos(πx)/2+0.5，比 smoothstep 更平缓，这才是巡览匀速感的来源。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2068,8 +2428,21 @@
       "technology": "GL Transitions",
       "declaredDependencies": "无（原生 WebGL）",
       "notes": "scale 越大团块越小（默认 4.0）。smoothness=0.01 非常锐利，想要柔和调到 0.1。噪声必须带 seed，否则每次刷新纹理一样，看着像假动画。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2098,8 +2471,21 @@
       "technology": "GL Transitions",
       "declaredDependencies": "无（原生 WebGL）",
       "notes": "steps 控制档位感：0 表示连续（无跳变），50 表示 50 级台阶。方块数低于 20 会糊成一团，看不出像素化。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "游戏化产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2128,8 +2514,21 @@
       "technology": "GL Transitions",
       "declaredDependencies": "无（原生 WebGL）",
       "notes": "amplitude=100 / speed=50 是原库默认值。sin 的相位必须乘 progress 本身，否则动画结束瞬间会跳帧；smoothstep(0.2,1.0) 让前 20% 只抖不换色，避免一开始就糊。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2158,8 +2557,21 @@
       "technology": "GL Transitions",
       "declaredDependencies": "无（原生 WebGL）",
       "notes": "pct*pct 让旋转量随半径平方衰减，这是「漩涡」而不是「整体旋转」的关键。8.0 是旋转量上限，调一倍就晕了。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2188,8 +2600,21 @@
       "technology": "GL Transitions",
       "declaredDependencies": "无（原生 WebGL）",
       "notes": "dist > progress 这个分支是核心：波前之外保持原样，之内才扰动。少了这个判断会变成整屏高频抖动。offset 系数 0.04 是上限，再大文字边缘会撕裂。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "转场"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2218,8 +2643,22 @@
       "technology": "纯 CSS",
       "declaredDependencies": "无",
       "notes": "光标闪烁用 steps(1) 而不是 ease——缓动会让方块的明暗过渡看起来\"糊\"。流式输出时千万不要用 CSS animation 做打字（无法中途追加），要用 JS 逐字 append，光标单独一层。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "对话",
+          "标题"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "AI 产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2248,8 +2687,21 @@
       "technology": "原生 JS",
       "declaredDependencies": "无",
       "notes": "可变字重是 font-variation-settings 的 wght 轴（100–900），固定字重字体用 font-weight 只会离散跳档、没有中间值，必须用可变字体（如 Inter、Roboto Flex）才平滑。每个字钉在最大字重的槽位里（外面套一个 visibility:hidden 的 900 字重占位），变粗时才不会挤动邻居。回弹按「中间先收、两边后收」错开衰减窗，读作冲击从中心向两侧散。别做整画面逐帧抖动——只有字随拍动。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "标题"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2278,8 +2730,22 @@
       "technology": "纯 CSS",
       "declaredDependencies": "无",
       "notes": "clip-path 走 GPU 合成，比动画 width/height 便宜一个数量级。奢侈品广告的入场几乎都用 inset() 从右往左擦。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "首屏",
+          "转场"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "滚动"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2308,8 +2774,21 @@
       "technology": "Anime.js v4",
       "declaredDependencies": "animejs@4 (可选)",
       "notes": "同时动 width 会触发 layout 重排，单帧超过 3 个按钮同时 morph 就开始掉帧；更稳的写法是只动 transform: scaleX 再给内层反向缩放。另外 ease 必须是单个 ease 函数，写数组长度不一致会静默只取第一个。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "按钮"
+        ],
+        "goals": [
+          "交互反馈"
+        ],
+        "triggers": [
+          "点击"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2429,8 +2908,22 @@
       "technology": "纯 CSS + 原生 JS",
       "declaredDependencies": "无",
       "notes": "影子必须是独立躺在桌面 z=0 的一层，卡本体不带 box-shadow。抬升时接触核（小而实、几乎贴边）和环境影（大而软）同步演化：blur 变大、opacity 变低、向背光方向平移。两层缺一不可——只有接触核太硬，只有环境影太飘。transform 用 translate3d 抬起（配祖级 perspective）才真有纵深，纯 translate+scale 是假 3D。落地那下给 2f 的 scale<1 微压「卡壳」，手感立刻真实。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "卡片"
+        ],
+        "goals": [
+          "交互反馈"
+        ],
+        "triggers": [
+          "悬停"
+        ],
+        "projects": [
+          "品牌官网",
+          "设计系统"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2554,8 +3047,22 @@
       "technology": "原生 JS",
       "declaredDependencies": "无",
       "notes": "视觉层必须 pointer-events:none，否则会把整页的点击全吃掉——这是最常见的翻车点，而且很难查。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "首屏",
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "悬停"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2774,8 +3281,23 @@
       "technology": "FLIP",
       "declaredDependencies": "无",
       "notes": "筛选后直接重排 DOM 会闪。必须先量所有元素的旧位置（存成 Map），改完 DOM 再量一次，逐个算差值做 transform 动画。被隐藏的项要单独处理——它们从旧位置缩放消失，不能直接删。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "列表",
+          "卡片",
+          "表格"
+        ],
+        "goals": [
+          "交互反馈"
+        ],
+        "triggers": [
+          "点击"
+        ],
+        "projects": [
+          "管理后台"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -2896,8 +3418,22 @@
       "technology": "原生 JS",
       "declaredDependencies": "无",
       "notes": "这是交互原则而非纯视觉：任何会触发写操作/消耗额度的按钮，点了只能填草稿。填充后必须 requestAnimationFrame 把焦点交回输入框，否则用户还得再点一次才能继续打字。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "对话",
+          "表单"
+        ],
+        "goals": [
+          "交互反馈"
+        ],
+        "triggers": [
+          "点击"
+        ],
+        "projects": [
+          "AI 产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -3258,8 +3794,21 @@
       "technology": "p5.js",
       "declaredDependencies": "无",
       "notes": "最经典的坑：lerp(x, target, 0.1) 写在 draw() 里，144Hz 屏上速度会快 2.4 倍。必须用 lerp(x, target, 1 - pow(1 - 0.1, dt / 16.667)) 做帧率归一。另外 map() 第五个参数 withinBounds 默认 false，不传就会出现指针悬停时颜色值溢出到非法 rgb。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "面板"
+        ],
+        "goals": [
+          "风格统一"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "设计系统"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -3428,8 +3977,22 @@
       "technology": "react-spring",
       "declaredDependencies": "react-spring (可选)",
       "notes": "decay 是\"没有终点的动画\"，pos 会无限逼近但永远不 finish；用它替代滚动容器时绝不能等 onRest。decay: 0.998 是默认值，越靠近 1 越滑（1 就永远不停），0.9 左右几乎松手即停。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "列表",
+          "卡片"
+        ],
+        "goals": [
+          "交互反馈"
+        ],
+        "triggers": [
+          "拖拽"
+        ],
+        "projects": [
+          "移动端"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -3458,8 +4021,21 @@
       "technology": "react-spring",
       "declaredDependencies": "react-spring (可选)",
       "notes": "react-spring 的 tension/friction 是\"两两耦合\"的：单独调大 tension 只会更快更硬，想加弹必须同时降 friction。官方默认 {tension:170, friction:26} 已经是阻尼比接近 0.9 的\"无弹\"值，很多人以为默认有回弹其实是错觉。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "面板"
+        ],
+        "goals": [
+          "风格统一"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "设计系统"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -3488,8 +4064,22 @@
       "technology": "react-spring",
       "declaredDependencies": "react-spring (可选)",
       "notes": "useTrail 的 delay 不是时间错位，而是\"目标值互相引用\"——第一项到位后第二项才开始收到真值。所以给 trail 配 config 时，如果第一项是 molasses，整条链都慢到不动；同时 reverse: true 会让 parent 索引反号（i+1），列表顺序和拖尾方向会反过来。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "列表",
+          "卡片"
+        ],
+        "goals": [
+          "交互反馈"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -3567,8 +4157,22 @@
       "technology": "原生 JS + CSS 3D",
       "declaredDependencies": "无",
       "notes": "thumb 橡皮筋靠「前缘先走、后缘跟随」：计算 thumb 前沿速度把整体 scaleX 拉长（1→1.09），再按位置回弹到 1——不是简单位移。轨道是「下凹槽」（内阴影 + 发丝线），thumb 是「受光凸起件」（顶沿高光 + 近实远虚两层影），一凹一凸才像真实控件。段标签颜色随 thumb 位置在两色间连续插值（不是到位才换色）。光标 scale 要用 transform-origin:15% 10%（箭头尖是锚点），按压时整支缩 14% 像真点下去。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "按钮",
+          "菜单"
+        ],
+        "goals": [
+          "交互反馈"
+        ],
+        "triggers": [
+          "点击"
+        ],
+        "projects": [
+          "管理后台"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -3916,8 +4520,21 @@
       "technology": "纯 CSS",
       "declaredDependencies": "无",
       "notes": "堆叠必须靠 z-index + translate 双管，只调 translate 会出现遮挡错序。散开角度每张差 6° 最自然。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "卡片"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "悬停"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -3946,8 +4563,23 @@
       "technology": "纯 CSS + 原生 JS",
       "declaredDependencies": "无",
       "notes": "每张卡只绕 Y 公转、沿法向推出半径，永不绕 X/Z——这样任何时刻都正立不倒置（billboard）。backface-visibility:hidden + 正反两层同向贴图保证背面也不翻转。转角 = 50% 匀速底 + 50% 分步（停靠 DWELL 帧 + smooth 换位），整环永远在走但每 45° 有一次呼吸。空气透视按方位角给卡面叠深色（最后方最暗）。正前方的卡沿法向多推出一点（只平移不旋转），读作被选中。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "首屏",
+          "卡片"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "作品集",
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -3976,8 +4608,22 @@
       "technology": "纯 CSS",
       "declaredDependencies": "无",
       "notes": "CSS3DRenderer 的本质是给每个对象写 matrix3d()，父级 transform-style: preserve-3d 断一代就塌成平面（加 overflow:hidden、filter、opacity<1 都会断）。要圆环透视正确，perspective 放在祖级、perspective-origin 居中，圆环半径建议 ≥ 卡片宽的 1.2 倍。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "首屏",
+          "卡片"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "作品集"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4053,8 +4699,21 @@
       "technology": "纯 CSS + 原生 JS",
       "declaredDependencies": "无",
       "notes": "纵深靠真 3D 透视（perspective 放祖级），克隆体只做 translateZ 后退——透视会自动把它排向消失点并缩小，不用手写 scale。越远的克隆把填充褪掉、只留描边（WebkitTextStroke + color:transparent），读作 C4D Cloner 的线框回声。排开用弹簧错峰、吸回用全体同步强 ease-in（一个越走越快一个带过冲，对比才明显）。注意：opacity 只能挂叶子层，挂到 preserve-3d 容器会把整组拍平。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "卡片"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "产品发布"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4083,8 +4742,23 @@
       "technology": "Web Animations",
       "declaredDependencies": "无",
       "notes": "FLIP 只动 transform，所以不会触发重排——这是它比直接动 left/top 强一个量级的原因。三个必须跳过动画的情况：宽高为 0、位移小于 0.5px、缩放小于 1%。少了这三个判断会看到\"闪一下\"。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "列表",
+          "卡片",
+          "表格"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "点击"
+        ],
+        "projects": [
+          "管理后台"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4161,8 +4835,21 @@
       "technology": "WebGL",
       "declaredDependencies": "无（原生 WebGL2 / ANGLE_instanced_arrays）",
       "notes": "WebGL1 的 instancing 要开 ANGLE_instanced_arrays 扩展并用 vertexAttribDivisor；忘了 divisor 会让所有实例读到第 0 号实例的矩阵，屏幕上只剩一个块。实例数 ×（顶点数 + 每实例 attribute）一旦超过 16 个 attribute 槽就会静默失配，移动端先查 MAX_VERTEX_ATTRIBS。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4191,8 +4878,23 @@
       "technology": "WebGL",
       "declaredDependencies": "无（原生 WebGL，Raycaster 算法手写）",
       "notes": "Raycaster 的 Points 默认 threshold 是 1 世界单位，对 280px 舞台太粗：实测高于 0.03 就会同时命中一整片点。想“准”必须把点半径（世界坐标）当 threshold，并只取 intersects[0]。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景",
+          "首屏"
+        ],
+        "goals": [
+          "交互反馈"
+        ],
+        "triggers": [
+          "悬停"
+        ],
+        "projects": [
+          "品牌官网",
+          "数据产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4221,8 +4923,21 @@
       "technology": "WebGL",
       "declaredDependencies": "无（原生 WebGL，无 three.js）",
       "notes": "拖拽惯性直接抄 OrbitControls：位移乘 dampingFactor 当本帧增量（默认 0.05），帧末 sphericalDelta *= (1 - dampingFactor)，每帧只衰减一次，别在 pointermove 里衰减。dampingFactor 取 0.03~0.1；> 0.3 时位移被一步吃满，等于没有惯性。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "图片"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "拖拽"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4251,8 +4966,21 @@
       "technology": "WebGL",
       "declaredDependencies": "无（原生 WebGL + ShaderMaterial 写法）",
       "notes": "顶点着色器算位移就必须同时在那里重算法线（用两个邻点做叉积），否则静态法线会让整块平面一个颜色。多波叠加时波长差要 ≥ 2 倍，否则会拍出摩尔纹：0.9 / 0.37 这种 2.4 倍关系在 280px 舞台上最稳。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4328,8 +5056,21 @@
       "technology": "p5.js",
       "declaredDependencies": "无",
       "notes": "p5 的 push/pop 必须成对，尤其在 loop() 里提前 return 会让栈深度无限增长直到 canvas 变形；正确做法是每个函数自带 push 和 pop 且中间不 return。用 canvas 2D 时记住 save/restore 不保存 globalAlpha 之外的状态很安全，但 save 会连同裁剪区一起恢复，嵌套里设 clip 要自己算好层级。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "面板"
+        ],
+        "goals": [
+          "风格统一"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "设计系统"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4402,8 +5143,22 @@
       "technology": "Canvas 2D",
       "declaredDependencies": "无",
       "notes": "按 t 采样三次贝塞尔必然快慢不均（t=0.5 附近最快）。Lottie 的做法是先用 200 段折线累计弧长建表，再把时间映射回弧长位置。这个方法叫 arc-length reparameterization，是所有\"对路径动画\"的基础，找不到它就只能做出抖动的假匀速。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "首屏",
+          "卡片"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4529,8 +5284,22 @@
       "technology": "Three.js",
       "declaredDependencies": "three@0.160.0",
       "notes": "演示用的是原生 WebGL（双击即跑，无依赖）。真做产品级质感必须上 Three.js + glTF + HDRI 环境贴图——裸灯泡场景看着简陋，缺的是环境光不是模型。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "图片"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "拖拽"
+        ],
+        "projects": [
+          "品牌官网",
+          "管理后台"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4559,8 +5328,21 @@
       "technology": "CSS 3D（TRELLIS / Hunyuan3D-2 的浏览器等价物）",
       "declaredDependencies": "无（真·图生 3D 要跑模型，这里是把同一张图贴到六个面）",
       "notes": "这条路能做的只是\"假厚度\"：正面用原图，侧面用同一张图压暗过一层，拐角靠 border 收边。真正的图生 3D（TRELLIS、Hunyuan3D-2）输出的是带纹理网格，得在服务端或 GPU 上跑，浏览器只负责加载 glb。做交互时把 transform-style:preserve-3d 加在父级，加在子级没用；面片要 backface-visibility:hidden，否则背面的图会透过来。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "图片"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "拖拽"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4589,8 +5371,23 @@
       "technology": "LivePortrait 的浏览器等价物（纯 CSS/JS 微动）",
       "declaredDependencies": "无（真·人像驱动要跑模型，这里是把\"活着\"的那几个信号手工做出来）",
       "notes": "让人像\"活\"的不是大动作，是三层滞后：眼珠先动（几乎无延迟）、头随后（约 80ms 追上）、呼吸从不与两者同步。眨眼必须随机间隔（2~6s），固定节奏比不眨更像机器人。幅度是硬上限：头部超过 6° 立刻变假，眼珠位移超过瞳孔半径的一半就会\"翻白眼\"。真实驱动（LivePortrait）是把这些信号从一段视频里学出来再迁移，浏览器这层只负责把参数转成 transform。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "图片",
+          "首屏"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "悬停"
+        ],
+        "projects": [
+          "作品集",
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4711,8 +5508,23 @@
       "technology": "原生 WebGL + Canvas 2D",
       "declaredDependencies": "无（原生 WebGL）",
       "notes": "核心机制是「只糊色度不糊亮度」：先把 RGB 转 YCbCr，Y 取中心像素（保持锐利），Cb/Cr 才做 7 tap 横向平均，且 Cr 要多偏移 1-2px（红色拖尾）——直接对 RGB 横向平均会把亮度一起糊掉，就没有 VHS 味了。扫描线用 cos 相位生成 3px 周期，暗缝深度要乘 (1-0.6*亮度)：暗部全按固定深度压会糊成一片。开机动画里 sy 从 0.003 起不能为 0（除零 + 全屏白），boost 用 pow(1-sy,3) 让亮线在开启瞬间最亮。磁头切换噪波只在底部 5% 行，逐行撕裂用按行 hash（h1(line*.13+frame*7.1)），整块位移就没有逐行感。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景",
+          "转场"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "游戏化产品",
+          "作品集"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4788,8 +5600,21 @@
       "technology": "CSS filter",
       "declaredDependencies": "无（生产用 PixiJS BlurFilter）",
       "notes": "PixiJS 的 BlurFilter 里 quality 就是 passes 数，每 pass 采样 strength/passes。passes=4 的中值模糊成本约等于 4 次全屏采样，移动端降到 2 立刻回血。CSS 侧 blur 半径超过 8px 在低端安卓就掉帧。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4957,8 +5782,22 @@
       "technology": "Canvas 2D",
       "declaredDependencies": "无",
       "notes": "拖尾不能每帧 clearRect，而是铺一层 rgba(bg, alpha)：alpha 0.12~0.25 是甜区；0.05 以下残影会糊成一块死色，0.4 以上几乎没有尾巴。粒子按半径给不同角速度（ω ∝ 1/r）才有“掉进漩涡”的加速感，等角速度看起来像刚体转盘。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景",
+          "首屏"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -4987,8 +5826,21 @@
       "technology": "WebGL",
       "declaredDependencies": "无（原生 WebGL，gl.POINTS）",
       "notes": "加法混合（blendFunc SRC_ALPHA, ONE）+ depthTest 一起用会“遮挡变暗”：后面的点被前面写进深度缓冲后整块丢掉。粒子云正确做法是 gl.depthMask(false)，只读深度不写深度；或者干脆关掉深度全量叠加。超过 5000 点后要开始降分辨率，别靠调小点尺寸。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5017,8 +5869,21 @@
       "technology": "纯 CSS",
       "declaredDependencies": "无",
       "notes": "filter:blur 很贵，必须限制在小面积元素上，别整屏用。移动端把 blur 半径减半，否则低端机直接掉到 20fps。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "加载状态"
+        ],
+        "goals": [
+          "加载状态"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "AI 产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5092,8 +5957,21 @@
       "technology": "Canvas 2D",
       "declaredDependencies": "无（tsParticles 用 attract + orbit 模式）",
       "notes": "轨道半径要用 pow(random, 1.6) 分布，均匀分布会让粒子全挤在外圈。速度必须按 1/R 缩放，否则内圈粒子会慢得像停住——真实轨道是越近越快。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "悬停"
+        ],
+        "projects": [
+          "数据产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5122,8 +6000,21 @@
       "technology": "WebGL instancing",
       "declaredDependencies": "无（生产用 OGL Geometry instanced / PixiJS ParticleContainer）",
       "notes": "关键在 divisor：instanced attribute 必须设 divisor=1，否则所有实例读到同一份数据，看起来就是\"一个点\"。1000 个点用 instancing 约 1 次 draw call；不用的话是 1000 次。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "数据产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5197,8 +6088,21 @@
       "technology": "p5.js",
       "declaredDependencies": "无（Box-Muller 已内联）",
       "notes": "均匀随机的爆炸看起来是一个空心圆环；角度必须 uniform、速度必须 gaussian。randomGaussian 用的是 Box-Muller 并缓存第二个值（_gaussian_previous），如果你自己也缓存一次就会双倍相关。标准差取平均速度的 0.3~0.45 最像真实火花，超过 0.8 会出现\"甩出去一串\"。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "点击"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5227,8 +6131,21 @@
       "technology": "p5.js",
       "declaredDependencies": "无（p5 的 noise 算法已内联，只用了 2KB）",
       "notes": "p5 的 noise() 返回值域是 0~1（不是 -1~1），必须 map 到 [-1,1] 才有双向漂移；采样步长太小（<0.002）会让所有粒子同步成一个巨大的呼吸，一般取 0.005~0.02。perlin_octaves 默认 4，改成 8 颜值提升但耗时翻倍。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5257,8 +6174,22 @@
       "technology": "Canvas 2D",
       "declaredDependencies": "无（生产可用 tsParticles）",
       "notes": "粒子数超过 120 就该换 PixiJS / WebGL。Canvas 2D 在 300 粒子后帧率明显掉，移动端更早。连线是\"星云感\"的关键，纯点阵只会像雪花。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景",
+          "首屏"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "悬停"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5287,8 +6218,22 @@
       "technology": "原生 JS",
       "declaredDependencies": "无",
       "notes": "每个点的延迟 = k·dist(cell, origin)，dist 是欧氏距离归一化到 0..1——这是「圆形波」而非「方形扫过」的关键（用 row+col 的曼哈顿距离会出菱形）。每点动画是 scale 0→1.5→1（1.5 那一下是过冲），配一个亮度脉冲。第二道波用 (1-dist) 反向延迟，读作收拢。17×9 这种密度用 DOM 就够，上百上千点才需要 canvas/WebGL。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景",
+          "数据看板"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "数据产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5409,8 +6354,21 @@
       "technology": "Canvas 2D + 原生 JS",
       "declaredDependencies": "无",
       "notes": "水彩质感四件套，缺一就假：① 毛边 deckle——用低频 fbm 扰动每个像素到形状边界的距离，再拿它和扩张半径比大小，边界就成不规则湿边（不是给圆形加噪，是扰动 SDF）；② 边缘堆积 edgePool——离边界越近颜料越浓：dv += load*edgePool*exp(-d/edgeWidth)，这条是水彩「深边」的来源；③ 颗粒 granulation——用高频噪声乘在浓度上模拟纸纹吸色不均；④ 斑驳 mottle——低频噪声整体调深浅。晕开进度只改扩张半径，噪声场用固定 seed 预生成，保证每帧抖动一致、不是闪烁。墨线 tip-to-tail 用 arc-length 均匀取样再逐段画，别用 stroke-dashoffset（水彩笔尖要带粗细变化）。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "作品集"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5439,8 +6397,21 @@
       "technology": "LTX-2 / 生成式视频的中间态",
       "declaredDependencies": "无（真扩散要几十亿参数，这里只做\"节奏\"的同构演示）",
       "notes": "生成类动画好看的关键不是\"随机\"，而是\"每步消掉的噪声越来越少\"：线性衰减会前半段几乎没变化、后半段突然成型，观感很假。用 1 - (1-t)^2 这种曲线，前几步大刀阔斧、后几步精修，正好对上真实采样器的观感。像素级重绘很贵，务必\"一步一画\"，不要每帧都重算整张画布。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "加载状态"
+        ],
+        "goals": [
+          "加载状态"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "AI 产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5469,8 +6440,22 @@
       "technology": "Pointer Events",
       "declaredDependencies": "无",
       "notes": "必须用 setPointerCapture，否则鼠标移出元素就断连（onmousemove 的经典坑）。松手速度要用最近两帧的位移算，不能取全程平均。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "卡片",
+          "面板"
+        ],
+        "goals": [
+          "交互反馈"
+        ],
+        "triggers": [
+          "拖拽"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5499,8 +6484,22 @@
       "technology": "Anime.js v4",
       "declaredDependencies": "animejs@4 (可选)",
       "notes": "别用 stagger 做链条——stagger 是固定延迟，节点一多后半段就\"拖泥带水\"且不跟手。正确做法是每帧 lerp 到上一节当前位置，系数 0.2~0.35 之间；超过 0.5 会抖，低于 0.1 像被胶水粘住。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "首屏",
+          "背景"
+        ],
+        "goals": [
+          "交互反馈"
+        ],
+        "triggers": [
+          "悬停"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5529,8 +6528,22 @@
       "technology": "原生物理积分",
       "declaredDependencies": "无（复杂场景用 Rapier）",
       "notes": "阻尼系数 0.72 是手感分水岭：大于 0.85 会弹到天荒地老，小于 0.6 完全没有弹性观感。触地判定要留 1~2px 容差，否则会抖。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "通知",
+          "卡片"
+        ],
+        "goals": [
+          "状态提示"
+        ],
+        "triggers": [
+          "点击"
+        ],
+        "projects": [
+          "管理后台"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5559,8 +6572,22 @@
       "technology": "物理积分",
       "declaredDependencies": "无（手写刚体 + 旋转惯量 + 接触冲量）",
       "notes": "多部件刚体（Matter 的 Composite / Rapier 的 compound collider）必须算合成惯量 I = Σ(m_i·d_i² + I_i)，只用外接矩形会翻得太慢。弹跳系数 e>0.6 时落地会“抽帧抖动”，因为每帧只解一次接触；要么 e ≤ 0.5，要么把恢复系数与角速度一起衰减到 0.15 以下。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景",
+          "面板"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "点击"
+        ],
+        "projects": [
+          "作品集"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5589,8 +6616,21 @@
       "technology": "物理积分",
       "declaredDependencies": "无（手写弹簧 — 阻尼积分，等价 Matter.Constraint）",
       "notes": "抄 Matter.Constraint：stiffness<1 时它会把刚度乘 timeScale²（时间步一变刚度就变），所以固定步长是硬要求。stiffness 0.02~0.3 是弹簧手感，≥1 是刚性绳；damping 必须 < 2√k·m 才不过冲振荡，超了会变成“黏在终点”。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "面板"
+        ],
+        "goals": [
+          "交互反馈"
+        ],
+        "triggers": [
+          "拖拽"
+        ],
+        "projects": [
+          "专业工具"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5619,8 +6659,21 @@
       "technology": "matter-js / 约束求解（原生 verlet）",
       "declaredDependencies": "无（matter-js 的 Constraint + Verlet 求解同一套东西）",
       "notes": "只连上下左右的邻居会\"塌\"成一条线，必须补对角约束抗剪切。约束每次迭代都改位置而不是给力，迭代 4 次左右就能稳；少了像橡皮筋，多了像硬纸板。拖拽时直接把点的位置设成指针坐标并把上一帧位置也设过去（速度归零），比加弹簧力稳定得多，不会甩飞。固定步长很重要：帧率一抖，重力积分就变，布会自己飘。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "拖拽"
+        ],
+        "projects": [
+          "作品集"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5649,8 +6702,22 @@
       "technology": "纯 CSS",
       "declaredDependencies": "无",
       "notes": "用 border-radius 的 8 值语法就能做出\"流体\"错觉，成本比 SVG 变形滤镜低一个数量级。四个角用不同比例（62/38/46/54）才有不对称的有机感。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景",
+          "加载状态"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "AI 产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5679,8 +6746,21 @@
       "technology": "物理积分",
       "declaredDependencies": "无（手写射线扫掠 + CCD 判定）",
       "notes": "Rapier 的判据是 max_point_velocity × dt > 0.5 × ccd_thickness（取碰撞体最薄轴）才开 CCD。薄墙厚 6px、60fps 下速度超过 180px/s 就必须开，否则一帧位移超过墙厚直接穿过去。别用“每秒步数”兜底——半径小于墙厚的球即使 8 子步也会漏。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "面板"
+        ],
+        "goals": [
+          "风格统一"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "设计系统"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5709,8 +6789,22 @@
       "technology": "物理积分",
       "declaredDependencies": "无（手写铰链马达 + 限位约束）",
       "notes": "速度马达（Rapier setMotorVelocity / Matter 的 angularStiffness=1 近似）必须配合限位，否则马达会无限加速把关节拉爆。限位用“超出量 × 位置刚度 − 相对速度 × 阻尼”软约束，刚度 0.3~0.8、阻尼 0.2~0.4；刚度 > 1 会高频抖成筛子。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "面板",
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "专业工具"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5739,8 +6833,21 @@
       "technology": "物理积分",
       "declaredDependencies": "无（手写 Verlet + 距离/角度双重约束）",
       "notes": "关节限制（Rapier 的 jointLimits / Matter 的 angularStiffness）不能只靠距离约束——距离锁不住“膝盖反折”。正确顺序：先解距离（把两端拉到正确长度），再做限制步把角度夹回 [min,max]（比如肘 5°~150°），限制步放在最后一次距离迭代之后，否则下一轮又被拉回反折。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "拖拽"
+        ],
+        "projects": [
+          "游戏化产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5769,8 +6876,21 @@
       "technology": "物理积分",
       "declaredDependencies": "无（手写 Verlet + 距离约束，等价 Rapier 的 rope joint）",
       "notes": "Verlet 链的“刚度”只等于约束迭代次数：1~2 次是橡皮筋，10 次以上才像铁链，20 次开始明显耗 CPU。每帧必须先保存上一位置再积分，顺序反了速度记不住；阻尼别用速度乘衰减，直接用 pos += (pos - prev) * (1 - damp)，damp 取 0.01~0.04。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "拖拽"
+        ],
+        "projects": [
+          "游戏化产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5799,8 +6919,21 @@
       "technology": "物理积分",
       "declaredDependencies": "无（手写 2D 刚体 + 冲量求解，等价 Rapier 的 solver 循环）",
       "notes": "盒堆必须用 8 次以上顺序冲量迭代（Rapier 默认 num_solver_iterations=4 但每步内还有 warm-start 摩擦缓存）；低于 3 次会明显“软脚”——底部被上层压穿 2~3px。休眠阈值抄 Matter.js：motion = v²+ω² < 0.08 且持续约 60 帧才睡，睡醒必须由碰撞立即唤醒。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "背景"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "点击"
+        ],
+        "projects": [
+          "游戏化产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5829,8 +6962,21 @@
       "technology": "react-spring",
       "declaredDependencies": "react-spring (可选)",
       "notes": "useChain 的 timeSteps 是 0~1 的百分比不是毫秒，写 [0, 300, 600] 会让所有段挤在 timeFrame 之后；没传 timeSteps 时会退化成 Promise 串行（上一段真正静止才启动下一段），弹簧收尾长会导致空等。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "卡片"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -5951,8 +7097,21 @@
       "technology": "原生 JS + clip-path",
       "declaredDependencies": "无",
       "notes": "清晰层用 clip-path: inset(0 0 0 X%) 跟随杆的 x 揭示（不是 opacity 淡入）——杆走到哪揭到哪，边界永远是那根线。快甩（12f 冲 68%）和慢扫（48f 回 30%）速度差约 5 倍，靠一个 posAt(f) 分段函数喂同一个 x，杆和 clip 用同一份值才不会脱缝。甩之前先向左回拉 1.5% 做「蓄力」，手柄按速度横向拉伸 + 方向性运动模糊，落定归零。before 层不是简单灰度，是「轻微失焦 + 降饱和 + 低对比雾面」才像未处理态。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "图片"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "拖拽"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -6068,8 +7227,21 @@
       "technology": "Canvas 2D",
       "declaredDependencies": "无（手写球面细分 + 顶点量化，等价 gltf-transform 的 simplify/quantize）",
       "notes": "gltf-transform 的 draco/quantize 默认 POSITION 14bit、NORMAL 10bit、TEXCOORD 12bit。10bit 法线在低角度光照下会浮出斜条纹，所以法线别低于 8bit；密度足够时 12bit 位置误差已经到亚毫米。LOD 切换阈值按屏幕投影尺寸算（约 60px），别按距离，否则镜头一近就跳。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "面板"
+        ],
+        "goals": [
+          "风格统一"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "开发者工具"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -6098,8 +7270,21 @@
       "technology": "原生 JS",
       "declaredDependencies": "无",
       "notes": "逐词独立双层叠放：底层低透明未读字，上层同文本用 mask 按词内进度线性揭开——揭开百分比就是进度，无需量测词宽（量词宽在换字体/响应式下会崩）。柔边用 ±4% 的渐变过渡而非硬切口，前沿才不生硬。读指下划线的右缘跟着填充前沿走，读完用一个 retract 从左往右收掉不留线。高亮必须按词级时间戳判断，别用 setInterval 累加（会漂移）。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "标题"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "素材站"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -6128,8 +7313,22 @@
       "technology": "SVG + 原生 JS",
       "declaredDependencies": "无",
       "notes": "去程要\"甩满全弧\"（270°）再回真实值，形成落过头回摆——回程用按超调量反算的阻尼比 ζ = -ln p / √(π²+ln²p)（p=8°/行程），这样不同表的回程时间常数自动匹配、速度无折点。指针高速甩动时叠 3-4 个按角速度递减透明度的\"拖影针\"做角向运动模糊，停住即消失。刻度在去程扫过时依次点亮再回落（先亮量程）。表盘角度 d→SVG 角 135+d（0=右下起、跨 270°），large-arc-flag 要按 d1-d0>180 判断。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "图表",
+          "数据看板"
+        ],
+        "goals": [
+          "展示数据"
+        ],
+        "triggers": [
+          "数据更新"
+        ],
+        "projects": [
+          "管理后台"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -6158,8 +7357,21 @@
       "technology": "p5.js",
       "declaredDependencies": "无",
       "notes": "canvas.width 是物理像素、style.width 是 CSS 像素，两者比值就是 pixelDensity；只改 width 不改 style 会让 300px 的卡片被撑成 600px。DPR 上限必须夹到 2，三星/部分 Android 报 3.5~4，像素数直接翻 12 倍直接卡死。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "面板"
+        ],
+        "goals": [
+          "风格统一"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "设计系统"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -6188,8 +7400,22 @@
       "technology": "p5.js",
       "declaredDependencies": "无",
       "notes": "每条线用 beginShape/vertex 直接画 300 个点是灾难：改成把上一帧按 1px 下移再只画最新一条（scroll-buffer 技巧），CPU 占用能降 10 倍；分辨率超过 DPR 2 时线宽会糊，strokeWeight 要用 1/DPR。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "图表",
+          "背景"
+        ],
+        "goals": [
+          "展示数据"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "数据产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -6441,8 +7667,22 @@
       "technology": "Anime.js v4",
       "declaredDependencies": "animejs@4 (可选)",
       "notes": "position 参数里 \"<\" 是上一段结束点，\"<<\" 是上一段起点，\"+=\" / \"-=\" 才是相对量。最常踩的坑是把 v3 的 \"+=100\" 写成 \"+100\"，在 v4 里 \"+100\" 会被当成绝对时间 100ms。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "图表",
+          "数据看板"
+        ],
+        "goals": [
+          "展示数据"
+        ],
+        "triggers": [
+          "页面加载"
+        ],
+        "projects": [
+          "管理后台"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -6471,8 +7711,22 @@
       "technology": "原生 JS",
       "declaredDependencies": "无（OpenCut / Remotion 同款机制）",
       "notes": "吸附阈值必须按「屏幕像素」而不是「时间」算——缩放后按时间算会导致放大时吸不上。播放头用 requestAnimationFrame 按真实时间推进，不要用 setInterval，后者在后台标签页会被降到 1s。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "工具栏",
+          "面板"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "拖拽"
+        ],
+        "projects": [
+          "专业工具"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -6545,8 +7799,21 @@
       "technology": "原生 JS",
       "declaredDependencies": "无（数据源用 faster-whisper word_timestamps）",
       "notes": "faster-whisper 要开 word_timestamps=True 才有词级时间；默认只给句级。beam_size 从 5 降到 1 速度快 2-3 倍但词级时间戳会更糙，字幕场景建议保留 5。高亮要用 position 判断而非 setInterval 累加，否则会累积漂移。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "标题"
+        ],
+        "goals": [
+          "内容呈现"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "素材站"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -6575,8 +7842,22 @@
       "technology": "原生 JS",
       "declaredDependencies": "无",
       "notes": "景深模糊是「纵向高斯」——SVG feGaussianBlur 的 stdDeviation 只给 y 分量（\"0 σ\"），横向笔画才不会糊。离中心越远的行 blur 越大、越淡，且按滚筒曲面 scaleY 压扁（最多 14%），这是「滚轮」区别于「平移列表」的关键。换词步进用 outQuint+outBack 混合（前快后极慢带轻微过冲）。转动时按滚轮速度再叠一层纵向运动模糊，静止时归 0。视窗上下沿用 mask 渐隐，不是硬裁。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "标题",
+          "首屏"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "品牌官网"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -6605,8 +7886,21 @@
       "technology": "D3（d3-force 思路，原生实现）",
       "declaredDependencies": "无（d3-force 可直接用，这里手写是为了看清每一步）",
       "notes": "三个力要一起调：斥力决定\"散开多大\"，弹簧决定\"收得多紧\"，向心力决定\"别飘出画布\"。alpha 衰减太快会僵住、太慢永远在抖——0.02/帧 是个能停下来的值。每帧 O(n²) 的斥力在 n>150 时就要换成四叉树，否则主线程直接爆。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "图表"
+        ],
+        "goals": [
+          "展示数据"
+        ],
+        "triggers": [
+          "拖拽"
+        ],
+        "projects": [
+          "数据产品"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -6635,8 +7929,21 @@
       "technology": "Web Audio",
       "declaredDependencies": "无（AnalyserNode + Canvas）",
       "notes": "三个必须项：① AudioContext 必须在用户手势里创建，否则被浏览器挂起（state= suspended）；② fftSize 越小响应越快但分辨率越粗，128 适合柱状图，2048 适合波形；③ 必须 getByteFrequencyData 每帧读，缓存一次数据动画就死了。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "图表"
+        ],
+        "goals": [
+          "展示数据"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "音频软件"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -6665,8 +7972,22 @@
       "technology": "Tone.js",
       "declaredDependencies": "tone（Tone.js）",
       "notes": "浏览器要求先有用户手势才能开音频上下文。务必在 click 处理函数里 await Tone.start()，否则静默失败且不报错——这个坑能查半天。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "按钮",
+          "工具栏"
+        ],
+        "goals": [
+          "交互反馈"
+        ],
+        "triggers": [
+          "点击"
+        ],
+        "projects": [
+          "音频软件"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -6695,8 +8016,21 @@
       "technology": "Canvas 2D",
       "declaredDependencies": "无（接真实数据用 AnalyserNode）",
       "notes": "上线时把 sin 换成 AnalyserNode.getByteFrequencyData，同一套绘制代码就能驱动麦克风或音频。柱宽必须扣掉间隙，否则填满后变成色块。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "图表"
+        ],
+        "goals": [
+          "营造氛围"
+        ],
+        "triggers": [
+          "持续播放"
+        ],
+        "projects": [
+          "音频软件"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -6725,8 +8059,21 @@
       "technology": "Tone.js 思路（WebAudio 原生实现）",
       "declaredDependencies": "无（Tone.js 的 Tone.Sequence 封装了同一套东西）",
       "notes": "千万别用 setInterval(16ms) 直接排音：定时器会被主线程里的任何长任务拉偏，听感上就是\"忽快忽慢\"。正确做法是\"预排\"——每 25ms 醒一次，把未来 100ms 内该响的拍子按 AudioContext.currentTime 精确排进音频时钟。节拍显示和发声也要分开：听觉走 AudioContext，视觉 highlight 允许晚一帧。另外 AudioContext 必须在用户手势里创建，否则一直是 suspended。",
-      "scenes": null,
-      "sceneEvidence": null,
+      "scenes": {
+        "places": [
+          "工具栏"
+        ],
+        "goals": [
+          "交互反馈"
+        ],
+        "triggers": [
+          "点击"
+        ],
+        "projects": [
+          "音频软件"
+        ]
+      },
+      "sceneEvidence": "src/scenes.js",
       "integration": {
         "contract": "default.init(element, {ensure, loadScript}) -> destroy, possibly async",
         "readBeforeUse": [
@@ -14206,6 +15553,32 @@
       }
     },
     {
+      "id": "skill:dense-admin-baseline",
+      "kind": "skill",
+      "title": "后台密度基线",
+      "description": "后台密度基线：全站视觉令牌 + 框架变量覆盖 + 表格密度 + 六条硬规则 + 页面完成度七项状态。Admin/dashboard visual baseline, paste-in tokens with Element Plus / AntD / shadcn mappings",
+      "category": "设计系统",
+      "aliases": [
+        "Dense Admin Baseline",
+        "dense-admin-baseline"
+      ],
+      "source": "skills/dense-admin-baseline.md",
+      "preview": "skills.html?skill=dense-admin-baseline",
+      "implementation": "method-document",
+      "scenes": null,
+      "integration": {
+        "readBeforeUse": [
+          "skills/dense-admin-baseline.md"
+        ],
+        "caveat": "方法文档不等于组件；先核对所需工具、依赖和外部服务。"
+      },
+      "verification": {
+        "runtime": "not-applicable",
+        "composition": "unknown",
+        "license": "review-source"
+      }
+    },
+    {
       "id": "skill:design-components",
       "kind": "skill",
       "title": "流式设计组件",
@@ -17300,6 +18673,32 @@
       }
     },
     {
+      "id": "skill:motion-design-timing",
+      "kind": "skill",
+      "title": "动效时序判据",
+      "description": "Duration, easing and choreography rules for UI motion. 动效时长、缓动与编排判据：元素时长表、方向性缓动曲线、stagger 预算、1/3 规则（LottieFiles motion-design-skill）",
+      "category": "设计与美学",
+      "aliases": [
+        "Motion Design Timing",
+        "motion-design-timing"
+      ],
+      "source": "skills/motion-design-timing.md",
+      "preview": "skills.html?skill=motion-design-timing",
+      "implementation": "method-document",
+      "scenes": null,
+      "integration": {
+        "readBeforeUse": [
+          "skills/motion-design-timing.md"
+        ],
+        "caveat": "方法文档不等于组件；先核对所需工具、依赖和外部服务。"
+      },
+      "verification": {
+        "runtime": "not-applicable",
+        "composition": "unknown",
+        "license": "review-source"
+      }
+    },
+    {
       "id": "skill:options-stack",
       "kind": "skill",
       "title": "多方案并排展示",
@@ -17446,6 +18845,32 @@
       "integration": {
         "readBeforeUse": [
           "skills/overflow-notion-icons-upload.md"
+        ],
+        "caveat": "方法文档不等于组件；先核对所需工具、依赖和外部服务。"
+      },
+      "verification": {
+        "runtime": "not-applicable",
+        "composition": "unknown",
+        "license": "review-source"
+      }
+    },
+    {
+      "id": "skill:remotion-agent-skills",
+      "kind": "skill",
+      "title": "Remotion 官方技能集",
+      "description": "Official Remotion agent skills index: 14 skills for React video, captions, maps, render, license. Remotion 官方技能集选用索引，仓库无 LICENSE 文件，许可需单独确认",
+      "category": "视频与影像",
+      "aliases": [
+        "Remotion Agent Skills",
+        "remotion-agent-skills"
+      ],
+      "source": "skills/remotion-agent-skills.md",
+      "preview": "skills.html?skill=remotion-agent-skills",
+      "implementation": "method-document",
+      "scenes": null,
+      "integration": {
+        "readBeforeUse": [
+          "skills/remotion-agent-skills.md"
         ],
         "caveat": "方法文档不等于组件；先核对所需工具、依赖和外部服务。"
       },
@@ -17784,6 +19209,32 @@
       "integration": {
         "readBeforeUse": [
           "skills/vercel-web-interface-guidelines.md"
+        ],
+        "caveat": "方法文档不等于组件；先核对所需工具、依赖和外部服务。"
+      },
+      "verification": {
+        "runtime": "not-applicable",
+        "composition": "unknown",
+        "license": "review-source"
+      }
+    },
+    {
+      "id": "skill:video-toolchain-router",
+      "kind": "skill",
+      "title": "视频工具链路由",
+      "description": "视频工具链路由：按写视频 / 编排 / 素材 / 配音 / 字幕 / 导出分层选工具，标注本地对应文档与 review-upstream 证据边界。Video toolchain router with local resource mapping and evidence limits",
+      "category": "视频与影像",
+      "aliases": [
+        "Video Toolchain Router",
+        "video-toolchain-router"
+      ],
+      "source": "skills/video-toolchain-router.md",
+      "preview": "skills.html?skill=video-toolchain-router",
+      "implementation": "method-document",
+      "scenes": null,
+      "integration": {
+        "readBeforeUse": [
+          "skills/video-toolchain-router.md"
         ],
         "caveat": "方法文档不等于组件；先核对所需工具、依赖和外部服务。"
       },
@@ -20367,6 +21818,175 @@
       }
     },
     {
+      "id": "recipe:admin-list",
+      "title": "后台库存列表页：整页模板（导航 + KPI + 表格 + 五种状态）",
+      "description": "整页后台模板，不是效果演示：左侧导航 + 吸顶标题栏 + 四个指标卡 + 筛选 + 数据表格 + 分页，含加载 / 空 / 错误 / 无权限 / 长文本 / 零值六类状态。令牌与密度取自 skills/dense-admin-baseline.md。",
+      "category": "后台整页",
+      "source": "agent/recipes/admin-list.json",
+      "preview": "recipes/admin-list/index.html",
+      "implementation": "runnable-example",
+      "layer": "template",
+      "scenes": {
+        "places": [
+          "表格",
+          "列表",
+          "数据面板"
+        ],
+        "goals": [
+          "加载状态",
+          "内容呈现",
+          "展示数据"
+        ],
+        "projects": [
+          "管理后台"
+        ]
+      },
+      "sceneEvidence": "agent/recipes/admin-list.json",
+      "slots": [
+        {
+          "id": "kpi",
+          "description": "顶部四个指标卡：数值从 0 滚到终值；减少动效时直接落终值。",
+          "effects": [
+            {
+              "id": "effect:count-up",
+              "controls": [
+                "textContent"
+              ],
+              "reducedMotion": "不滚动，直接渲染终值（见 app.js renderKpis 的 reduceMotion 分支）"
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "description": "表格骨架：表头底色 + 六行占位条，扫光只动 transform。",
+          "effects": [
+            {
+              "id": "effect:skeleton-shimmer",
+              "controls": [
+                "transform"
+              ],
+              "reducedMotion": "隐藏扫光层，骨架保持可见（状态本身不能消失）"
+            }
+          ]
+        },
+        {
+          "id": "rows",
+          "description": "数据行入场：每行 30ms 递增，只动 opacity/transform，总时长不到 0.5s。",
+          "effects": [
+            {
+              "id": "effect:stagger-in",
+              "controls": [
+                "opacity",
+                "transform"
+              ],
+              "reducedMotion": "行立即可见，无位移"
+            }
+          ]
+        }
+      ],
+      "states": [
+        {
+          "name": "ready",
+          "url": "recipes/admin-list/index.html?state=ready",
+          "expect": "18 条演示数据分 3 页，第 1 页 8 行；指标有数"
+        },
+        {
+          "name": "loading",
+          "url": "recipes/admin-list/index.html?state=loading",
+          "expect": "骨架 6 行（含表头条），指标与计数显示破折号而不是 0"
+        },
+        {
+          "name": "empty",
+          "url": "recipes/admin-list/index.html?state=empty",
+          "expect": "说明文案 + 「清空筛选」动作，不显示空表格"
+        },
+        {
+          "name": "error",
+          "url": "recipes/admin-list/index.html?state=error",
+          "expect": "写明失败原因（请求超时 1200ms）+ 重试按钮"
+        },
+        {
+          "name": "denied",
+          "url": "recipes/admin-list/index.html?state=denied",
+          "expect": "说明缺哪个角色、找谁开通；指标与金额全部清空，避免信息泄露"
+        }
+      ],
+      "integration": {
+        "readBeforeUse": [
+          "recipes/admin-list/index.html",
+          "recipes/admin-list/style.css",
+          "recipes/admin-list/app.js",
+          "skills/dense-admin-baseline.md",
+          "src/effects/data.skeleton-shimmer.js",
+          "src/effects/entrance.stagger-in.js",
+          "src/effects/data.count-up.js"
+        ],
+        "caveat": "原生 HTML/CSS/JS，没有框架依赖，也没有引入本库的任何运行时：三个效果只借机制，CSS/JS 已在本页重写。搬到 Vue/React 时把 render() 换成模板循环、把 body[data-state] 换成状态变量即可。移动端不是汉堡菜单，而是把侧栏折成一行可横向滚动的导航。"
+      },
+      "verification": {
+        "runtime": "chrome-cdp-smoke-passed",
+        "composition": "schema-checked",
+        "mobile": "chrome-cdp-390px-smoke-passed",
+        "accessibility": "partial-static-only",
+        "license": "review-source",
+        "evidence": {
+          "environment": "Chrome，由 tools/visual-review.mjs 经 DevTools 协议驱动；Emulation.setDeviceMetricsOverride 精确视口；内置 http 静态服务（file:// 未测）",
+          "checks": [
+            "1440 / 820 / 390 三档视口 × 五种状态逐张截图人工查看",
+            "自动信号 0 硬伤：无横向溢出、无占位链接、无 console 错误、title/lang/viewport 齐全",
+            "390px 下表格砍到 4 列（勾选/商品/库存/状态）并改 table-layout: fixed，不横向滚动、不裁列",
+            "长商品名在 260px（390 下按可用宽度）处真的截断：display: block + min-width: 0，带 title 提示",
+            "KPI 与计数在 loading / error / denied 下显示破折号，不残留真实金额",
+            "零值显示 0（如「燕麦奶 1L」），缺字段显示破折号（如「封口机配件包」qty 为 null）"
+          ],
+          "limitations": [
+            "无障碍只做了静态审查（skip link、focus-visible、aria-live、aria-label、屏幕阅读器专用 caption、aria-pressed 状态切换），未做键盘全流程与读屏实测",
+            "未接真实接口，未验证并发请求、401/403 跳转、导出任务真实行为",
+            "只测 Chrome，未测 Safari / Firefox",
+            "未做性能测量（KPI 数字滚动与 8 行入场的实际开销未量化）"
+          ]
+        }
+      },
+      "parameters": {
+        "--brand": {
+          "type": "color",
+          "default": "#1E3A5F",
+          "recommended": "只换品牌四件套（--brand / --brand-hover / --brand-light / --brand-border）",
+          "purpose": "主色；文字与状态的色阶不要跟着换"
+        },
+        "--fs-body": {
+          "type": "length",
+          "default": "13px",
+          "recommended": "13px–14px",
+          "purpose": "后台正文；12px 以下只留给眉标/角标"
+        },
+        "--row-h": {
+          "type": "length",
+          "default": "48px",
+          "recommended": "44px–52px",
+          "purpose": "表格行高，直接决定信息密度"
+        },
+        "--side-w": {
+          "type": "length",
+          "default": "216px",
+          "recommended": "200px–240px",
+          "purpose": "侧栏宽度；≤820px 时置 0 并折成横向导航"
+        },
+        "--skeleton-duration": {
+          "type": "time",
+          "default": "1.6s",
+          "recommended": "1s–3s",
+          "purpose": "骨架扫光周期；减少动效时整体移除"
+        }
+      },
+      "dataContract": {
+        "example": "GOODS 数组，字段 { code, name, qty, cost, wh, batch, exp, status }；qty 为 0 表示零库存，为 null 表示没有该字段；exp 为 null 表示无有效期",
+        "integration": "把 app.js 顶部的 GOODS 换成接口返回，删掉 setTimeout 模拟与 body[data-state=\"loading\"] 的演示切换按钮；404/401/403 分别映射到 empty / error / denied 状态。",
+        "cleanup": "用递增的 requestId 丢弃过期响应（见 load()）；真实项目还要在卸载时中止 AbortController，并把 requestAnimationFrame 句柄清掉。"
+      },
+      "kind": "recipe"
+    },
+    {
       "id": "recipe:project-list",
       "title": "项目列表：加载占位与内容入场",
       "description": "适合内部工具中的项目列表；加载时展示骨架，加载完成后展示内容。",
@@ -20374,6 +21994,7 @@
       "source": "agent/recipes/project-list.json",
       "preview": "recipes/project-list/index.html",
       "implementation": "runnable-example",
+      "layer": "composition",
       "scenes": {
         "places": [
           "列表"

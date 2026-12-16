@@ -2298,6 +2298,14 @@ export const SKILLS = [
     "bytes": 9634
   },
   {
+    "id": "dense-admin-baseline",
+    "name": "Dense Admin Baseline",
+    "desc": "后台密度基线：全站视觉令牌 + 框架变量覆盖 + 表格密度 + 六条硬规则 + 页面完成度七项状态。Admin/dashboard visual baseline, paste-in tokens with Element Plus / AntD / shadcn mappings",
+    "cat": "ds",
+    "zh": "后台密度基线",
+    "bytes": 7466
+  },
+  {
     "id": "design-components",
     "name": "design-components",
     "desc": "Design Components Author streamable .dc.html Design Components",
@@ -3250,6 +3258,14 @@ export const SKILLS = [
     "bytes": 3363
   },
   {
+    "id": "motion-design-timing",
+    "name": "Motion Design Timing",
+    "desc": "Duration, easing and choreography rules for UI motion. 动效时长、缓动与编排判据：元素时长表、方向性缓动曲线、stagger 预算、1/3 规则（LottieFiles motion-design-skill）",
+    "cat": "design",
+    "zh": "动效时序判据",
+    "bytes": 10654
+  },
+  {
     "id": "options-stack",
     "name": "options-stack",
     "desc": "Options Lay out design options — vertical stack (DC) / pannable canvas (non-DC)",
@@ -3296,6 +3312,14 @@ export const SKILLS = [
     "cat": "doc",
     "zh": "Notion 图标上传流程",
     "bytes": 4366
+  },
+  {
+    "id": "remotion-agent-skills",
+    "name": "Remotion Agent Skills",
+    "desc": "Official Remotion agent skills index: 14 skills for React video, captions, maps, render, license. Remotion 官方技能集选用索引，仓库无 LICENSE 文件，许可需单独确认",
+    "cat": "video",
+    "zh": "Remotion 官方技能集",
+    "bytes": 5431
   },
   {
     "id": "save-as-pdf",
@@ -3400,6 +3424,14 @@ export const SKILLS = [
     "cat": "design",
     "zh": "界面规范审查规则",
     "bytes": 8015
+  },
+  {
+    "id": "video-toolchain-router",
+    "name": "Video Toolchain Router",
+    "desc": "视频工具链路由：按写视频 / 编排 / 素材 / 配音 / 字幕 / 导出分层选工具，标注本地对应文档与 review-upstream 证据边界。Video toolchain router with local resource mapping and evidence limits",
+    "cat": "video",
+    "zh": "视频工具链路由",
+    "bytes": 4304
   },
   {
     "id": "watercolor-illustration",

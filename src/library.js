@@ -1,17 +1,28 @@
-import { EFFECTS } from './registry.js?v=20261123';
 import { GROUP_MAP } from './groups.js';
-import { SKILLS, CATS } from './skills-data.js';
-import { films, opus } from './video-data.js';
 
-const items = [
-  ...EFFECTS.map(e => ({type:'动效代码', title:e.name, category:GROUP_MAP[e.group]?.name || e.group, description:e.desc, extra:[e.lib,e.deps,e.note], href:`effects.html#${encodeURIComponent(e.id)}`})),
-  ...SKILLS.map(s => ({type:'技能', title:s.zh || s.name, category:CATS[s.cat] || s.cat, description:s.desc, extra:[s.name,s.id], href:`skills.html?skill=${encodeURIComponent(s.id)}`})),
-  ...films.map(([slug,name,english,tags]) => ({type:'视频样片', title:name, category:'视频风格', description:english, extra:[tags,slug], href:`video.html?q=${encodeURIComponent(name)}#films`})),
-  ...opus.map(([slug,cn,en,film,dur,tags,line]) => ({type:'视频样片', title:cn, category:'视频风格 · lemo-opuscar', description:line || en, extra:[en,tags,slug], href:`video.html?q=${encodeURIComponent(cn)}#films`}))
-];
+let items;
+let loading;
+async function loadItems() {
+  const [{ EFFECT_INDEX: EFFECTS }, { SKILLS, CATS }, { films, opus }] = await Promise.all([
+    import('./effect-index.js'),
+    import('./skills-data.js?v=20261124'),
+    import('./video-data.js')
+  ]);
+  return [
+    ...EFFECTS.map(e => ({type:'动效代码', title:e.name, category:GROUP_MAP[e.group]?.name || e.group, description:e.desc, extra:[e.lib,e.deps,e.note], href:`effects.html#${encodeURIComponent(e.id)}`})),
+    ...SKILLS.map(s => ({type:'技能', title:s.zh || s.name, category:CATS[s.cat] || s.cat, description:s.desc, extra:[s.name,s.id], href:`skills.html?skill=${encodeURIComponent(s.id)}`})),
+    ...films.map(([slug,name,english,tags]) => ({type:'视频样片', title:name, category:'视频风格', description:english, extra:[tags,slug], href:`video.html?q=${encodeURIComponent(name)}#films`})),
+    ...opus.map(([slug,cn,en,film,dur,tags,line]) => ({type:'视频样片', title:cn, category:'视频风格 · lemo-opuscar', description:line || en, extra:[en,tags,slug], href:`video.html?q=${encodeURIComponent(cn)}#films`}))
+  ].map(item => ({
+    ...item,
+    keywords: [item.title, item.category, item.description, ...item.extra].join(' ').toLowerCase()
+  }));
+}
+
 const search = document.querySelector('#search');
 const filters = document.querySelector('#filters');
 const list = document.querySelector('#list');
+const status = document.querySelector('#searchStatus');
 const types = ['全部', '动效代码', '视频样片', '技能'];
 let type = '全部';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -55,6 +66,7 @@ function drawThumb(ts) {
 }
 
 function queueThumb() {
+  if (!filters.getClientRects().length || filters.getBoundingClientRect().top > innerHeight) return;
   const active = filters.querySelector('[aria-pressed=true]');
   if (!thumbBoot) {
     thumbBoot = true;
@@ -64,20 +76,7 @@ function queueThumb() {
   if (!thumbRaf) thumbRaf = requestAnimationFrame(drawThumb);
 }
 
-/* 筛选按钮只建一次：之后只改状态。
-   重建 innerHTML 会丢焦点、丢旧引用，滑块也会跟着重置。 */
-function buildFilters() {
-  filters.classList.add('group');
-  filters.appendChild(thumbEl);
-  for (const t of types) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.dataset.type = t;
-    const n = t === '全部' ? items.length : items.filter(i => i.type === t).length;
-    b.innerHTML = escape(t) + ' <span>' + n + '</span>';
-    filters.appendChild(b);
-  }
-}
+filters.prepend(thumbEl);
 
 function syncFilters() {
   for (const b of filters.querySelectorAll('[data-type]')) {
@@ -90,13 +89,29 @@ function syncFilters() {
    空查询时如果还渲染，等于每次进站都白建 655 个节点——首屏最贵的一笔冤枉开销。 */
 const MAX_SHOWN = 200;
 
-function render() {
+async function render() {
+  syncFilters();
+  if (!items && (search.value.trim() || type !== '全部')) {
+    status.textContent = '正在加载索引…';
+    try {
+      loading ??= loadItems();
+      items = await loading;
+    } catch {
+      loading = undefined;
+      if (search.value.trim() || type !== '全部') status.textContent = '索引加载失败，请重新搜索。';
+      return;
+    }
+    // 载入期间可能继续输入或切换分类，下面始终以当前值为准。
+  }
+  status.textContent = '';
   const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const matched = items.filter(item => (type === '全部' || item.type === type) && words.every(word => [item.title,item.category,item.description,...item.extra].join(' ').toLowerCase().includes(word)));
   const results = document.querySelector('.results');
   const showList = words.length > 0 || type !== '全部';
+  const matched = showList && items
+    ? items.filter(item => (type === '全部' || item.type === type) && words.every(word => item.keywords.includes(word)))
+    : [];
   if (results) results.hidden = !showList;
-  syncFilters();
+  document.querySelector('.more-hint')?.remove();
   document.querySelector('#count').textContent = `找到 ${matched.length} 项`;
   document.querySelector('#empty').hidden = matched.length > 0;
 
@@ -110,11 +125,8 @@ function render() {
       more.className = 'more-hint';
       more.textContent = `还有 ${matched.length - shown.length} 条没显示 —— 搜得更准一点，或者换个词。`;
       list.after(more);
-    } else {
-      document.querySelector('.more-hint')?.remove();
     }
   }
-  if (!showList) document.querySelector('.more-hint')?.remove();
 
   /* URL 反映状态：搜索词和类型都能分享、能深链 */
   const url = new URL(location.href);
@@ -135,7 +147,9 @@ function render() {
 }
 
 addEventListener('resize', queueThumb);
-buildFilters();
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => { if (entry.isIntersecting) queueThumb(); }).observe(filters);
+}
 if (matchMedia('(pointer:fine)').matches) {
   list.addEventListener('pointermove', event => {
     const card = event.target.closest('.item');

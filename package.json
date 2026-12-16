@@ -9,6 +9,7 @@
     "serve": "npx serve -l 8080 .",
     "agent:build": "node scripts/agent-catalog.mjs build",
     "agent:check": "node scripts/agent-catalog.mjs check",
-    "agent:test": "node --test scripts/agent-catalog.test.mjs scripts/recipe.test.mjs"
+    "agent:review": "node tools/visual-review.mjs --url index.html --url effects.html --widths 1440,390",
+    "agent:test": "node --test scripts/agent-catalog.test.mjs scripts/recipe.test.mjs scripts/visual-review.test.mjs"
   }
 }

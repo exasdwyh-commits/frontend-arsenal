@@ -1,5 +1,6 @@
 import { films, opus } from './video-data.js';
 import { SHOTS, SHOT_CATS, SHOT_BASE } from './shot-data.js';
+import { toolchain, toolchainExcluded } from './video-toolchain-data.js';
 const MG = { base: 'https://vincentwei1021.github.io/mg-styles-15/', repo: 'https://github.com/Vincentwei1021/mg-styles-15' };
 const OPUS = { base: 'https://lemomo-ai.github.io/lemo-opuscar/', repo: 'https://github.com/lemomo-ai/lemo-opuscar' };
 const grid = document.getElementById('filmGrid');
@@ -141,3 +142,27 @@ document.getElementById('filmClear').addEventListener('click', () => {
   document.getElementById('filmSearch').focus();
 });
 filterFilms();
+
+// ── 04 视频工具链 ────────────────────────────────────────────────────────
+// 数据源在 src/video-toolchain-data.js；与 agent 目录的 video-toolchain-router 文档同口径。
+const toolGrid = document.getElementById('toolchainGrid');
+if (toolGrid) {
+  toolGrid.innerHTML = toolchain.map(tool => `
+    <article class="tool-card" data-tool="${tool.id}">
+      <div class="tool-top"><span class="tool-stage">${tool.stage}</span><span class="tool-status">${tool.status}</span></div>
+      <h3>${tool.name}</h3>
+      <p class="tool-desc">${tool.desc}</p>
+      <div class="tool-links">${tool.links.map(link => `<a href="${link.href}" target="_blank" rel="noopener noreferrer">${link.label}</a>`).join('')}</div>
+      ${tool.local
+        ? `<a class="tool-local" href="${tool.local.href}">${tool.local.label} →</a>`
+        : '<p class="tool-nolocal">本库暂无对应文档</p>'}
+      <div class="tool-foot"><span class="tool-license">${tool.license}</span><span>${tool.note}</span></div>
+    </article>`).join('');
+
+  const excluded = document.getElementById('toolchainExcluded');
+  if (excluded) {
+    excluded.innerHTML = toolchainExcluded.map(item =>
+      `<li><b>${item.name}</b> — ${item.reason}</li>`).join('');
+  }
+  document.getElementById('toolchainCount').textContent = `${toolchain.length} 项`;
+}

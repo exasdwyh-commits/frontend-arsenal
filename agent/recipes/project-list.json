@@ -6,6 +6,7 @@
   "source": "agent/recipes/project-list.json",
   "preview": "recipes/project-list/index.html",
   "implementation": "runnable-example",
+  "layer": "composition",
   "scenes": {
     "places": [
       "列表"

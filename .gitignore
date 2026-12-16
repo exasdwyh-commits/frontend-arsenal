@@ -11,3 +11,6 @@ desktop.ini
 # 临时 QA 文件（截图验证用，验完即删）
 _qa-*.html
 _chk-*.mjs
+
+# 截图评审产物（体积大、随时可重跑，不入库）
+tools/review/

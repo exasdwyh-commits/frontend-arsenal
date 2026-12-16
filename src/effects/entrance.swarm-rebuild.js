@@ -72,8 +72,10 @@ agents.forEach((a, i) => {
       return demo;
     };
 
-    let blocks = [...host.children].filter(n => !/^(SCRIPT|STYLE)$/.test(n.tagName));
-    if (!blocks.length) {
+    let blocks = opts.blocks
+      ? Array.from(opts.blocks)
+      : [...host.children].filter(n => !/^(SCRIPT|STYLE)$/.test(n.tagName));
+    if (!blocks.length && !opts.blocks) {
       const demo = buildDemo();
       host.appendChild(demo);
       /* 演示块要拆成「块」而不是整块当一块，否则 7 个 agent 抢 1 个活 */
@@ -240,7 +242,7 @@ agents.forEach((a, i) => {
       }
     }
     /* 过渡类下一帧再挂：同一帧挂上会从 1 淡到幽灵底，看着像闪一下 */
-    requestAnimationFrame(() => {
+    const transitionFrame = requestAnimationFrame(() => {
       for (const b of blocks) b.classList.add('srb-block');
     });
 
@@ -299,6 +301,7 @@ agents.forEach((a, i) => {
     const GAP = Math.max(120, opts.gap == null ? 1400 : opts.gap);
     const STAGGER = Math.max(0, opts.stagger == null ? 130 : opts.stagger);
     let t = 0, prev = 0, raf = 0, finished = false, cycleDone = false, nextAt = 0, paused = false;
+    let fadeTimer = 0;
     let lastDone = -1, needMeasure = false;
     const finish = () => {
       if (finished) return;
@@ -315,8 +318,8 @@ agents.forEach((a, i) => {
         /* 用时钟记下一轮的时间点，不用 setTimeout：暂停/恢复、切后台都不会错拍 */
         nextAt = t + GAP;
       } else {
-        /* 一次性模式：淡出后把 overlay 整个摘掉，不留残影 */
-        setTimeout(() => { if (layer.parentNode) layer.remove(); }, 500);
+        /* 一次性模式：淡出后恢复宿主样式并清理观察器。 */
+        fadeTimer = setTimeout(() => api(), 380);
       }
     };
 
@@ -394,6 +397,8 @@ agents.forEach((a, i) => {
 
     const api = () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(transitionFrame);
+      clearTimeout(fadeTimer);
       raf = 0; paused = true;
       if (ro) { ro.disconnect(); ro = null; }
       for (const s of saved) {
@@ -418,6 +423,7 @@ agents.forEach((a, i) => {
       raf = requestAnimationFrame(tick);
     };
     api.restart = () => {
+      clearTimeout(fadeTimer);
       finished = false; cycleDone = false;
       reset();
       if (!raf) { paused = false; prev = 0; raf = requestAnimationFrame(tick); }

@@ -1,6 +1,9 @@
 export function validateRecipe(recipe, knownEffects) {
   const errors = [];
   if (!recipe.id?.startsWith('recipe:')) errors.push('配方 ID 必须以 recipe: 开头');
+  if (recipe.layer !== undefined && !['template', 'composition'].includes(recipe.layer)) {
+    errors.push(`layer 只能是 template 或 composition: ${recipe.layer}`);
+  }
   if (!Array.isArray(recipe.slots) || !recipe.slots.length) return [...errors, '配方必须包含 slots'];
   const slotIds = new Set();
   for (const slot of recipe.slots) {

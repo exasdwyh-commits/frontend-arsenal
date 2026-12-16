@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>库存列表页 · 后台整页模板</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="ready">
+
+<a class="skip" href="#main">跳到主内容</a>
+
+<aside class="side" aria-label="主导航">
+  <div class="side-brand"><span class="dot" aria-hidden="true"></span>兴盛 WMS</div>
+  <nav class="side-nav">
+    <a href="index.html" aria-current="page">库存管理</a>
+    <a aria-disabled="true" tabindex="-1">入库</a>
+    <a aria-disabled="true" tabindex="-1">出库</a>
+    <a aria-disabled="true" tabindex="-1">调拨</a>
+    <a aria-disabled="true" tabindex="-1">盘点</a>
+    <a aria-disabled="true" tabindex="-1">效期</a>
+  </nav>
+  <p class="side-foot">数据截至 <time id="asOf">—</time></p>
+</aside>
+
+<div class="shell">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">库存 / 列表</p>
+      <h1>库存明细</h1>
+    </div>
+    <div class="topbar-actions">
+      <div class="states" role="group" aria-label="切换页面状态（演示用，接业务时删掉）">
+        <button type="button" data-state-btn="ready" aria-pressed="true">正常</button>
+        <button type="button" data-state-btn="loading" aria-pressed="false">加载</button>
+        <button type="button" data-state-btn="empty" aria-pressed="false">空</button>
+        <button type="button" data-state-btn="error" aria-pressed="false">错误</button>
+        <button type="button" data-state-btn="denied" aria-pressed="false">无权限</button>
+      </div>
+      <button class="btn btn-primary" type="button" id="export">导出</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="kpis" aria-label="关键指标">
+      <article class="kpi"><p class="kpi-label">在库 SKU</p><p class="kpi-value" data-kpi="sku">—</p><p class="kpi-hint">含 3 个仓库</p></article>
+      <article class="kpi"><p class="kpi-label">库存总值</p><p class="kpi-value" data-kpi="value">—</p><p class="kpi-hint">按成本价</p></article>
+      <article class="kpi kpi-warn"><p class="kpi-label">临期批次</p><p class="kpi-value" data-kpi="expiring">—</p><p class="kpi-hint">90 天内到期</p></article>
+      <article class="kpi kpi-dng"><p class="kpi-label">零库存</p><p class="kpi-value" data-kpi="zero">—</p><p class="kpi-hint">需补货</p></article>
+    </section>
+
+    <section class="panel" aria-label="筛选">
+      <div class="filters">
+        <label class="field field-grow">
+          <span>搜索</span>
+          <input id="q" type="search" placeholder="商品名 / 编码 / 批次号" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>仓库</span>
+          <select id="warehouse">
+            <option value="">全部仓库</option>
+            <option>杭州仓</option>
+            <option>宁波仓</option>
+            <option>义乌仓</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>效期</span>
+          <select id="expiry">
+            <option value="">全部</option>
+            <option>临期</option>
+            <option>过期</option>
+            <option>正常</option>
+          </select>
+        </label>
+        <button class="btn btn-ghost" type="button" id="reset">重置</button>
+      </div>
+      <p class="count" role="status" aria-live="polite" id="count"></p>
+    </section>
+
+    <section class="panel panel-flush" aria-label="库存列表">
+
+      <div class="skeleton-block" id="skeleton" aria-hidden="true">
+        <div class="sk-row sk-head"></div>
+        <div class="sk-row"><i style="width:26%"></i><i style="width:8%"></i><i style="width:10%"></i><i style="width:12%"></i></div>
+        <div class="sk-row"><i style="width:32%"></i><i style="width:6%"></i><i style="width:10%"></i><i style="width:12%"></i></div>
+        <div class="sk-row"><i style="width:20%"></i><i style="width:9%"></i><i style="width:10%"></i><i style="width:12%"></i></div>
+        <div class="sk-row"><i style="width:38%"></i><i style="width:7%"></i><i style="width:10%"></i><i style="width:12%"></i></div>
+        <div class="sk-row"><i style="width:24%"></i><i style="width:8%"></i><i style="width:10%"></i><i style="width:12%"></i></div>
+        <div class="sk-row"><i style="width:30%"></i><i style="width:6%"></i><i style="width:10%"></i><i style="width:12%"></i></div>
+      </div>
+
+      <div class="state-block" id="stateEmpty">
+        <p class="state-title">没有符合条件的库存</p>
+        <p class="state-desc">当前筛选条件下没有记录。换个仓库，或清空关键词再试。</p>
+        <button class="btn btn-ghost" type="button" data-clear>清空筛选</button>
+      </div>
+
+      <div class="state-block" id="stateError">
+        <p class="state-title">加载失败</p>
+        <p class="state-desc" id="errorDetail">请求超时（1200ms）。服务可能在重启，稍后重试。</p>
+        <button class="btn btn-ghost" type="button" data-retry>重试</button>
+      </div>
+
+      <div class="state-block" id="stateDenied">
+        <p class="state-title">没有查看库存的权限</p>
+        <p class="state-desc">当前账号是「只读财务」。库存明细需要「仓储」角色，请联系管理员开通。</p>
+      </div>
+
+      <div class="table-wrap" id="tableWrap">
+        <table>
+          <caption class="sr">库存明细，共 <span id="captionCount">0</span> 条</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-check"><input type="checkbox" id="checkAll" aria-label="全选"></th>
+              <th scope="col">商品</th>
+              <th scope="col" class="num">库存</th>
+              <th scope="col" class="num">成本单价</th>
+              <th scope="col">仓库</th>
+              <th scope="col">批次 / 效期</th>
+              <th scope="col" class="num">货值</th>
+              <th scope="col">状态</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <footer class="pager" id="pager">
+        <p class="pager-info" id="pagerInfo"></p>
+        <div class="pager-btns">
+          <button class="btn btn-ghost" type="button" id="prev">上一页</button>
+          <span class="pager-page" id="pagerPage">1 / 1</span>
+          <button class="btn btn-ghost" type="button" id="next">下一页</button>
+        </div>
+      </footer>
+    </section>
+
+    <p class="note">
+      这是整页模板，不是效果演示：令牌、密度、五种状态、长文本、零值都在这一页里。
+      用法见 <code>agent/recipes/admin-list.json</code> 的 slots 与 parameters。
+    </p>
+  </main>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

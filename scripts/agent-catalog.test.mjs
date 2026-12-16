@@ -29,6 +29,9 @@ test('CLI 检查本地源文件、返回明确错误并拒绝过期索引', asyn
     let result = run('build');
     assert.equal(result.status, 0, result.stderr);
     assert.equal(run('check').status, 0);
+    await appendFile(path.join(workspace, 'src/effect-index.js'), '\n// stale browser index\n');
+    assert.match(JSON.parse(run('check').stderr).error, /浏览器索引已过期/);
+    assert.equal(run('build').status, 0);
     result = run('show', 'effect:magnetic-btn');
     assert.equal(result.status, 0, result.stderr);
     assert.equal(JSON.parse(result.stdout).verification.composition, 'unknown');

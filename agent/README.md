@@ -15,7 +15,7 @@ node scripts/agent-catalog.mjs show effect:magnetic-btn
 
 全部输出为 JSON；失败返回非零退出码和 JSON 错误。目录过期时先运行 `npm run agent:build`。直接读取 `agent/catalog.json` 前同样需要 check。命令路径相对仓库根目录，项目复制或更换目录后仍有效。视频原项目仍需网络。
 
-`list` 默认返回最多 20 条及总数，支持 `--limit`；关键词按空格分词，要求全部匹配。`--place`、`--goal`、`--project` 精确匹配已有场景标签。没有匹配不能解释为资源不存在：当前只有部分效果标注场景，可以移除场景条件改用关键词查询。排序沿用原清单，不是质量排名。
+`list` 默认返回最多 20 条及总数，支持 `--limit`；关键词按空格分词，要求全部匹配。`--place`、`--goal`、`--project` 精确匹配已有场景标签。场景标签只覆盖 `effect` 与 `recipe`：技能文档和视频样片是 `scenes: null`，用场景条件筛不到它们，改用关键词。没有匹配不能解释为资源不存在，可以移除场景条件改用关键词查询。排序沿用原清单，不是质量排名。
 
 ## 资源含义与证据
 
@@ -32,8 +32,9 @@ node scripts/agent-catalog.mjs show effect:magnetic-btn
 - `effect` / `demo-module`：可在图鉴舞台运行的演示。`code` 是摘录，可能缺 HTML、样式和清理；完整 `init` 也可能只适合固定舞台。
 - `skill` / `method-document`：方法文档，先核对工具和依赖；阅读文件不代表已经完成其流程。
 - `video` / `remote-reference`：本地只有索引，先访问上游源码才能移植，离线时明确缺失依据。
-- `recipe` / `runnable-example`：含独立示例、槽位和效果引用的组合配方。`schema-checked` 仅表示资源引用、槽位和属性冲突经过静态检查；浏览器、移动端和无障碍验证状态分别列出。
-- `coverage.verifiedTemplates` 当前为 0。效果能独立展示，不证明能安全拼成页面。没有记录的许可证结论需要回到原始来源核对。
+- `recipe` / `runnable-example`：独立可运行示例 + 槽位 + 效果引用，按 `layer` 分两层。`template` 是整页模板：导航、标题栏、指标、筛选、表格、分页、六类状态齐全，按业务替换字段即可；`composition` 是片段组合示例，只演示一个交互怎么拼。`schema-checked` 仅表示资源引用、槽位和属性冲突经过静态检查；浏览器、移动端和无障碍验证状态分别列出。
+- `coverage.verifiedTemplates` 只统计 `layer: template` 且 `runtime`、`mobile` 都实测通过的配方，当前为 1（`recipe:admin-list`）。片段组合、原子效果和静态 schema 检查都不计入：能各自跑起来、能拼进结构，不等于能直接当页面交出去。没有记录的许可证结论需要回到原始来源核对。
+- 外部仓库清单（例如 `tivollem.com/res/9qagqmj/guide` 这类"20 repos + 复制提示词"页面）本身不是资源：star 数、"免费开源"声明和现成提示词都不是本库的能力证明。逐项判断它落在 `effect` / `skill` / `video` / `recipe` 哪一层；已有对应文件就复用核对，不属于这四层的（agent CLI、音频转写、3D 生成、发布 SDK）跳过，不因为清单长就新建条目。
 
 ## 从业务到实施
 
@@ -64,6 +65,27 @@ node scripts/agent-catalog.mjs show effect:magnetic-btn
 Agent 把需求单、资源 ID、源码位置、适配说明和验收项写入目标项目的实施方案，再实际修改项目。已有授权范围内自主完成；只有重大目标冲突或关键需求缺失时才继续追问。
 
 交付时给出可运行页面、采用资源及改动、验证结果、未验证项。至少核对主流程、目标视口、键盘/焦点、减少动态效果、卸载清理；未执行的检查如实标注。人类主要审核整体参考与业务结果。
+
+### 5. 视觉验收（截图回路）
+
+"能跑"不等于"看着对"。交付前用本仓自带的截图回路自己看一遍，不要凭描述交差：
+
+```sh
+npm run agent:review                                    # index + effects，1440 / 390 两档
+node tools/visual-review.mjs --url effects.html --widths 1440,768,390
+node tools/visual-review.mjs --url http://127.0.0.1:8080/page.html   # 远程或已在跑的服务
+```
+
+它起本机 Chrome（零依赖，走 DevTools 协议），自动开静态服务、按真实视口逐页截图，产出 `tools/review/<时间戳>/REPORT.md` + 每页 PNG。
+
+自动信号**只挑硬伤**，不判美学：横向溢出（且排除纯装饰层）、缺 title/lang/viewport、图缺 alt、占位链接、console 错误、正文为空、正文字号低于 12px、页面自己在提示"请用本地服务"。剩下的层次、密度、状态、节奏必须人看图，清单见 `skills/dense-admin-baseline.md` §4。
+
+两条硬性要求：
+
+- **必须人看图再看结论**。报告写"无自动可测硬问题"只表示没坏，不表示好看。
+- **改完要重跑**。截图是改版闭环里的反馈信号，不是交付附件；一次没截过的页面视为未验收。
+
+`tools/review/` 已在 .gitignore 里，产物不入库。
 
 ## 维护
 
