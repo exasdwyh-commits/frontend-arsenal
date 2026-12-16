@@ -3,7 +3,7 @@
   "protocol": "agent/README.md",
   "coverage": {
     "effects": 167,
-    "skills": 432,
+    "skills": 433,
     "videos": 81,
     "effectsWithScenes": 167,
     "recipes": 2,
@@ -421,6 +421,7 @@
     "skills/interactive-prototype.md": "69f1bdb5d1d43005e06b6e84abe2ec112bf205e28a2c88b304127affea6543ec",
     "skills/landing-page-design.md": "0c0ad9323121c0cc4f52b637f64a3a446016f065ae9ebf012dab210559f03d5f",
     "skills/lemo-opuscar.md": "9036c5fd58ac3c3acc30b9183ed3a415829755a59d66b259a2b13a9fde5dd7c4",
+    "skills/liquid-glass-webgl.md": "a4671cfc66c09178a7ba88423d992c2cb58a912d2c10fd0039043de24928c346",
     "skills/low-level-tweaks-api.md": "9a36407fa0aa111ce51b4d4c984be0265868e887db87f845c6ffdde708ae73d2",
     "skills/make-a-deck.md": "84d37725d5026959a1cc774e175ddfae4c4df559b8ad05e085aeca2981b7cd24",
     "skills/make-a-doc.md": "822b7846038f6c2390bbb4817d716e33808d0b1c634a5140da7707c2cf56fc76",
@@ -623,7 +624,7 @@
     "src/groups.js": "e9c9d42342165e3d34baa262ecf8fb4b59a826dad92db892cf7ec58ec5e31571",
     "src/registry.js": "1732fe02efa9db5b0de972f8308884ff5e6144382004f8e74524f6539bfa6aee",
     "src/scenes.js": "a983f3290d85d78ae4a69899aa20ba4465ba369471f364f7480fb510dfbaec85",
-    "src/skills-data.js": "90741c3846af0a97a79109b94d48560c31cbb6de9f928dfe9c37605160c0450b",
+    "src/skills-data.js": "8681016f89554ff0a53be57defbd2e8286589d7a0671157ff5d3d050d9920d7b",
     "src/video-data.js": "1b8adc601b8d157493af2904bec19c8b8a59b8f732e37753cf3b7b688cff7d0b"
   },
   "resources": [
@@ -18507,6 +18508,32 @@
       "integration": {
         "readBeforeUse": [
           "skills/lemo-opuscar.md"
+        ],
+        "caveat": "方法文档不等于组件；先核对所需工具、依赖和外部服务。"
+      },
+      "verification": {
+        "runtime": "not-applicable",
+        "composition": "unknown",
+        "license": "review-source"
+      }
+    },
+    {
+      "id": "skill:liquid-glass-webgl",
+      "kind": "skill",
+      "title": "液态玻璃组件路由",
+      "description": "Liquid Glass UI 路由与硬约束：WebGL2 折射玻璃组件的动词选型、原样复制禁令、React 19/Tailwind v4 门槛、llms.txt 喂给 Agent 的方式。Liquid glass component router with copy-verbatim rule and evidence limits",
+      "category": "设计与美学",
+      "aliases": [
+        "Liquid Glass UI Router",
+        "liquid-glass-webgl"
+      ],
+      "source": "skills/liquid-glass-webgl.md",
+      "preview": "skills.html?skill=liquid-glass-webgl",
+      "implementation": "method-document",
+      "scenes": null,
+      "integration": {
+        "readBeforeUse": [
+          "skills/liquid-glass-webgl.md"
         ],
         "caveat": "方法文档不等于组件；先核对所需工具、依赖和外部服务。"
       },

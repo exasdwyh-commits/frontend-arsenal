@@ -3210,6 +3210,14 @@ export const SKILLS = [
     "bytes": 3300
   },
   {
+    "id": "liquid-glass-webgl",
+    "name": "Liquid Glass UI Router",
+    "desc": "Liquid Glass UI 路由与硬约束：WebGL2 折射玻璃组件的动词选型、原样复制禁令、React 19/Tailwind v4 门槛、llms.txt 喂给 Agent 的方式。Liquid glass component router with copy-verbatim rule and evidence limits",
+    "cat": "design",
+    "zh": "液态玻璃组件路由",
+    "bytes": 5143
+  },
+  {
     "id": "low-level-tweaks-api",
     "name": "low-level-tweaks-api",
     "desc": "Low-level tweaks API Send free-text from the Tweaks panel into chat",
